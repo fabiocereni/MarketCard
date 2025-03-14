@@ -3,67 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styleIndex.css">
+    <link rel="stylesheet" href="styleSellCard.css">
     <title>Marketplace card</title>
 </head>
 <body>
     
-    <header style="display: flex;">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/1200px-International_Pok%C3%A9mon_logo.svg.png" style="width: 125px; height: 50px;">
+    <header>
+        <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/1200px-International_Pok%C3%A9mon_logo.svg.png" alt="pokemon">
         <h1>Marketplace card</h1>
     </header>
 
-    <h2>Sell a card</h2>
 
-    <hr>
     <nav>
-        <div class="navbar">
-            My navbar | 
-            <a href="index.html">Home</a> |
-            <a href="cardSaleForm.html">Sell a card</a> |
-            <a href="cardSale1Details.html">Card 1 details</a> | 
-            <a href="cardSale2Details.html">Card 2 details</a> |
-            <a href="cardSale3Details.html">Card 3 details</a> |
-        </div>
+        <a class="otherPage" href="./index.html">Home</a>
+        <a class="currentPage">Sell a card</a>
+        <a class="otherPage" href="./cardSale1Details.html">Card 1 details</a>
+        <a class="otherPage" href="./cardSale2Details.html">Card 2 details</a>
+        <a class="otherPage" href="./cardSale3Details.html">Card 3 details</a>
     </nav>
-    <hr>
     
-    <div class="content">
-        <h2>Sell</h2>
+
+    <main>
+        <h2>Sell a card</h2>
         <form method="#">
-            <label for="fname">card name</label>
-            <input type="text" name="fname" id="fname" placeholder="insert name"><br><br>
-            <label for="fauthor">author</label>
-            <input type="text" name="fauthor" id="fauthor" placeholder="insert author"><br><br>
-            <label for="fdate">date</label>
-            <input type="date" name="fdate" id="fdate"><br><br>
-            
-            <label for="fcondition">condition</label>
-            <select name="fcondition" id="fcondition">
-                <option value="mint">mint</option>
-                <option value="near mint">near mint</option>
-                <option value="excellent">excellent</option>
-                <option value="good">good</option>
-                <option value="light played">light played</option>
-                <option value="played">played</option>
-                <option value="poor">poor</option>
-            </select><br><br>
+            <fieldset>
+                <legend>New card</legend>
 
-            <label for="fdescription">description</label>
-            <textarea name="fdescription" id="fdescription" placeholder="insert description"></textarea><br><br>
+                <label for="fname">card name</label>
+                <input type="text" name="fname" id="fname" placeholder="insert name"><br><br>
+                <label for="fauthor">author</label>
+                <input type="text" name="fauthor" id="fauthor" placeholder="insert author"><br><br>
+                <label for="fdate">date</label>
+                <input type="date" name="fdate" id="fdate"><br><br>
+                <label for="fcondition">condition</label>
+                
+                <select name="fcondition" id="fcondition">
+                    <option value="mint">mint</option>
+                    <option value="near mint">near mint</option>
+                    <option value="excellent">excellent</option>
+                    <option value="good">good</option>
+                    <option value="light played">light played</option>
+                    <option value="played">played</option>
+                    <option value="poor">poor</option>
+                </select><br><br>
 
-            <label for="ffile">image</label>
-            <input type="file" name="ffile" id="ffile" accept="image/*"><br><br>
-            <button type="submit">Sell</button>
+                <label for="fdescription">description</label>
+                <textarea name="fdescription" id="fdescription" placeholder="insert description"></textarea><br><br>
+
+                <label for="ffile">image</label>
+                <input type="file" name="ffile" id="ffile" accept="image/*"><br><br>
+                
+                <button type="submit">Sell</button>
+            </fieldset>
         </form>
-    </div>
+    </main> 
 
-    <br><br>
-    <aside>My aside</aside>
-    <br>
+    <div class="empty"></div>
 
-    <hr>
-    <footer>Copyleft CC-by 2025 by Fabio Cereni</footer>
-    <hr>
+    <aside>
+        <h3>
+            News
+        </h3>
+        <hr>
+        <p>
+            # PP2 - Add style to HTML pages
+        </p>
+        <p>
+            # PP1 - Create HTML pages
+        </p>
+    </aside>
+
+    <footer>
+        <hr>
+        Card online shop - Copyleft CC-by 2025 by Fabio Cereni
+        <hr>
+    </footer>
     
 </body>
 </html>

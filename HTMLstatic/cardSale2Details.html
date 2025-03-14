@@ -3,42 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styleIndex.css">
+    <link rel="stylesheet" href="styleCards.css">
     <title>Marketplace card</title>
 </head>
 <body>
     
-    <header style="display: flex;">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/1200px-International_Pok%C3%A9mon_logo.svg.png" style="width: 125px; height: 50px;">
+    <header>
+        <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/1200px-International_Pok%C3%A9mon_logo.svg.png" alt="pokemon">
         <h1>Marketplace card</h1>
     </header>
 
-    <h2>Card 2 details</h2>
-
-    <hr>
     <nav>
-        <div class="navbar">
-            My navbar | 
-            <a href="index.html">Home</a> |
-            <a href="cardSaleForm.html">Sell a card</a> |
-            <a href="cardSale1Details.html">Card 1 details</a> | 
-            <a href="cardSale2Details.html">Card 2 details</a> |
-            <a href="cardSale3Details.html">Card 3 details</a> |
-        </div>
+        <a class="otherPage" href="./index.html">Home</a>
+        <a class="otherPage" href="./cardSaleForm.html">Sell a card</a>
+        <a class="otherPage" href="./cardSale1Details.html">Card 1 details</a>
+        <a class="currentPage"">Card 2 details</a>
+        <a class="otherPage" href="./cardSale3Details.html">Card 3 details</a>
     </nav>
-    <hr>
 
-    <div class="content">
-        <h3>Card 2</h3>
-        <p>Squirtle, (Pippo), Squirtle is a Water-type Pokémon introduced in Generation I and is one of the original three starter Pokémon in the Kanto region. With its cute appearance and strong connection to water, Squirtle is a fan favorite in the Pokémon series.</p>
-    </div>
+    <main>
+        <h2>Card 2 details</h2>
+        <div class="mainCard">
+            <img class="card" src="https://www.pokemon.com/static-assets/content-assets/cms2-it-it/img/cards/web/SV3PT5/SV3PT5_IT_170.png" alt="squirtle">
+            <p>Squirtle, (Pippo), Squirtle is a Water-type Pokémon introduced in Generation I and is one of the original three starter Pokémon in the Kanto region. With its cute appearance and strong connection to water, Squirtle is a fan favorite in the Pokémon series.</p>    
+        </div>
+    </main>
 
-    <br><br>
-    <aside>My aside</aside>
-    <br>
+    <div class="empty"></div>
+
+    <aside>
+        <h3>
+            News
+        </h3>
+        <hr>
+        <p>
+            # PP2 - Add style to HTML pages
+        </p>
+        <p>
+            # PP1 - Create HTML pages
+        </p>
+    </aside>
     
-    <hr>
-    <footer>Copyleft CC-by 2025 by Fabio Cereni</footer>
-    <hr>
+    <footer>
+        <hr>
+        Card online shop - Copyleft CC-by 2025 by Fabio Cereni
+        <hr>
+    </footer>
     
 </body>
 </html>

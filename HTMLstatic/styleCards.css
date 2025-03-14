@@ -1,0 +1,34 @@
+main .mainCard {
+    margin-top: 40px;
+    margin-left: 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.card {
+    height: 350px;
+    width: auto;
+}
+
+/* VIEW FROM MOBILE */
+@media (max-width: 767px) {
+
+    main h2 {
+        text-align: center;
+        margin-right: 40px;
+    }
+
+    .mainCard {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        margin-right: 40px;
+    }
+
+}
+
+/* VIEW FROM MOBILE VERTICAL*/
+@media (max-width: 480px) {
+
+}
