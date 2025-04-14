@@ -23,44 +23,44 @@
     <nav>
         <a class="otherPage" href="/">Home</a>
         <a class="currentPage">Sell a card</a>
-        <a class="otherPage" href="../static/cardSale1Details.html">Card 1 details</a>
-        <a class="otherPage" href="../static/cardSale2Details.html">Card 2 details</a>
-        <a class="otherPage" href="../static/cardSale3Details.html">Card 3 details</a>
+        <a class="otherPage" href="/cardSale1Details.html">Card 1 details</a>
+        <a class="otherPage" href="/cardSale2Details.html">Card 2 details</a>
+        <a class="otherPage" href="/cardSale3Details.html">Card 3 details</a>
     </nav>
     
 
     <main>
         <h2>Sell a card</h2>
-        <form method="#">
+        <form method="post">
             <fieldset>
                 <legend>New card</legend>
 
                 <label for="fname">card name</label>
-                <input type="text" name="fname" id="fname" placeholder="insert name"><br><br>
+                <input type="text" name="name" id="fname" placeholder="insert name"><br><br>
                 <label for="fauthor">author</label>
-                <input type="text" name="fauthor" id="fauthor" placeholder="insert author"><br><br>
+                <input type="text" name="author" id="fauthor" placeholder="insert author"><br><br>
                 <label for="fdate">date</label>
-                <input type="date" name="fdate" id="fdate"><br><br>
+                <input type="date" name="date" id="fdate"><br><br>
                 <label for="fcondition">condition</label>
                 
-                <select name="fcondition" id="fcondition">
-                    <option value="mint">mint</option>
-                    <option value="near mint">near mint</option>
-                    <option value="excellent">excellent</option>
-                    <option value="good">good</option>
-                    <option value="light played">light played</option>
-                    <option value="played">played</option>
-                    <option value="poor">poor</option>
+                <select name="condition" id="condition">
+                    <option value="MINT">Mint</option>
+                    <option value="NEAR_MINT">Near Mint</option>
+                    <option value="EXCELLENT">Excellent</option>
+                    <option value="GOOD">Good</option>
+                    <option value="LIGHT_PLAYED">Light Played</option>
+                    <option value="PLAYED">Played</option>
+                    <option value="POOR">Poor</option>
                 </select><br><br>
 
                 <label for="fdescription">description</label>
-                <textarea name="fdescription" id="fdescription" placeholder="insert description"></textarea><br><br>
+                <textarea name="description" id="fdescription" placeholder="insert description"></textarea><br><br>
 
                 <label for="ffile">image</label>
                 <input type="file" name="ffile" id="ffile" accept="image/*"><br><br>
                 
-                <button type="submit">Sell</button>
             </fieldset>
+            <input type="submit" value="sell">
         </form>
     </main> 
 
