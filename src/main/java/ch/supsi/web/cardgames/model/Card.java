@@ -10,16 +10,14 @@ import java.util.Date;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Card {
+    private int id;
     private String name;
-
     private String description;
-
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date date;
-
     private String author;
-
     private CardCondition condition;
+    private TypeOfCards typeOfCards;
 
     @Override
     public String toString() {

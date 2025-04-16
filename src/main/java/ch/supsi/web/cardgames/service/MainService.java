@@ -3,12 +3,14 @@ package ch.supsi.web.cardgames.service;
 import ch.supsi.web.cardgames.model.Card;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
+import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.List;
 import java.util.stream.Collectors;
 
+@Service
 public class MainService {
 
     public String printHTML(List<Card> cards) {
@@ -21,12 +23,12 @@ public class MainService {
         }
         System.out.println(cards);
         String cardList = cards.stream().map(
-                card -> "<div><li>" + card.getName() +
-                        "<p> " + card.getAuthor() +
+                card -> "<li>" + card.getName() +
+                        ": " + card.getAuthor() +
                         " - " + card.getDate() +
                         " - " + card.getCondition() +
                         " - " + card.getDescription() +
-                        "</p></li></div>"
+                        "</li>"
             ).collect(Collectors.joining());
         file = file.replace("$$cards", cardList);
         return file;
