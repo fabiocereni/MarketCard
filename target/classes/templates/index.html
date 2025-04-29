@@ -21,9 +21,6 @@
     <nav>
         <a class="currentPage" href="#">Home</a>
         <a class="otherPage" href="./card/new">Sell a card</a>
-        <a class="otherPage" href="/cardSale1Details.html">Card 1 details</a>
-        <a class="otherPage" href="/cardSale2Details.html">Card 2 details</a>
-        <a class="otherPage" href="/cardSale3Details.html">Card 3 details</a>
         <div>
             <a href="/register.html" class="buttonRegister">Login</a>
         </div>
@@ -32,7 +29,12 @@
     <main>
         <h2>Card announcements</h2>
         <ul>
-            $$cards
+            <li th:each="card : ${cards}">
+                <a href="#">
+                    <h4 th:text="${card.name}">Card Name</h4>
+                    <p th:text="${card.description}">Card Description</p>
+                </a>
+            </li>
         </ul>
     </main>
 

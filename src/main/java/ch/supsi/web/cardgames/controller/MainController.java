@@ -57,7 +57,7 @@ public class MainController {
 
     @PostMapping("/card/{id}/edit")
     public String updateCard(@PathVariable int id, @ModelAttribute Card card) {
-        cardService.updateCard(card);
+        cardService.updateCard(id, card);
         return "redirect:/";
     }
 
