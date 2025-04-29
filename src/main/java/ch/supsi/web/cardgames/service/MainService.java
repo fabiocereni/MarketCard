@@ -23,13 +23,7 @@ public class MainService {
         }
         System.out.println(cards);
         String cardList = cards.stream().map(
-                card -> "<li>" + card.getName() +
-                        ": " + card.getAuthor() +
-                        " - " + card.getDate() +
-                        " - " + card.getCondition() +
-                        " - " + card.getDescription() +
-                        "</li>"
-            ).collect(Collectors.joining());
+                card -> "<li>" + card.getName() + "</li>").collect(Collectors.joining());
         file = file.replace("$$cards", cardList);
         return file;
     }

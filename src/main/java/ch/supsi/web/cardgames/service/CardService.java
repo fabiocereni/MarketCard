@@ -1,42 +1,41 @@
 package ch.supsi.web.cardgames.service;
 
 import ch.supsi.web.cardgames.model.Card;
-import lombok.Getter;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Getter
 @Service
 public class CardService {
 
-    private int idCard = 0;
     private final List<Card> listCards = new ArrayList<>();
 
+    public List<Card> getListCards() {
+        return listCards;
+    }
+
     public void saveCard(Card card) {
-        card.setId(idCard);
+        card.setId(IDCardGenerator.generateId());
         listCards.add(card);
-        idCard++;
     }
 
     public void deleteCard(int idCard) {
-        Card card = listCards.get(idCard);
-        if (card != null) {
-            listCards.remove(card);
-        }
+        listCards.removeIf(card -> card.getId() == idCard);
     }
 
-    public Card updateCard(Card card) {
-        Card old = listCards.get(card.getId());
-        if (old != null) {
-            listCards.set(card.getId(), card);
-            return old;
+    public void updateCard(int idCard, Card upCard) {
+        Card card = getCardById(idCard);
+        if (card != null) {
+            card.setName(upCard.getName());
+            card.setDescription(upCard.getDescription());
+            card.setCondition(upCard.getCondition());
+            card.setTypeOfCard(upCard.getTypeOfCard());
+            card.setImageOfCard(upCard.getImageOfCard());
         }
-        return null;
     }
 
     public Card getCardById(int id) {
-        return listCards.get(id);
+        return listCards.stream().filter(card -> card.getId() == id).findFirst().orElse(null);
     }
 }

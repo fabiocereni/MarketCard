@@ -5,11 +5,9 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
-@Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
+@Getter @Setter @AllArgsConstructor @NoArgsConstructor @ToString
 public class Card {
+
     private int id;
     private String name;
     private String description;
@@ -17,16 +15,16 @@ public class Card {
     private Date date;
     private String author;
     private CardCondition condition;
-    private TypeOfCards typeOfCards;
+    private TypeOfCard typeOfCard;
+    private String imageOfCard;
 
-    @Override
-    public String toString() {
-        return "Card{" +
-                "name='" + name + '\'' +
-                ", description='" + description + '\'' +
-                ", date=" + date +
-                ", author='" + author + '\'' +
-                ", condition=" + condition +
-                '}';
+    public Card(String name, String description, Date date, String author, CardCondition condition, TypeOfCard typeOfCard, String imageOfCard) {
+        this.name = name;
+        this.description = description;
+        this.date = date;
+        this.author = author;
+        this.condition = condition;
+        this.typeOfCard = typeOfCard;
+        this.imageOfCard = imageOfCard;
     }
 }
