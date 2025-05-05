@@ -1,17 +1,15 @@
 package ch.supsi.web.cardgames.controller;
 
 import ch.supsi.web.cardgames.model.Card;
-import ch.supsi.web.cardgames.model.TypeOfCard;
 import ch.supsi.web.cardgames.service.CardService;
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.*;
 
-import java.lang.reflect.Type;
 import java.util.Date;
 
-
+@Controller
+@RequestMapping("/card")
 public class CardController {
 
     private final CardService cardService;
@@ -20,27 +18,41 @@ public class CardController {
         this.cardService = cardService;
     }
 
-    @GetMapping("/")
-    public String listCards(Model model) {
-        model.addAttribute("cards", cardService.getListCards());
-        return "index";
+    @GetMapping("/not-found")
+    public String getCardNotFoundPage() {
+        return "/card-not-found";
     }
 
-    @GetMapping("/card/new")
-    public String createCard(@ModelAttribute Card card) {
-        card.setDate(new Date());
-        card.setAuthor("NONE");
-        cardService.saveCard(card);
+    @GetMapping("/new")
+    public String createCard(Model model) {
+        model.addAttribute("card", new Card());
+        return "cardSaleForm";
+    }
+
+    @PostMapping("/new")
+    public String createCard(Card card) {
+        this.cardService.saveCard(card);
         return "redirect:/";
     }
 
-    @GetMapping("/card/{id}/delete")
-    public String deleteCard(@PathVariable String id) {
-        cardService.deleteCard(Integer.parseInt(id));
+    @GetMapping("/{cardId}/delete")
+    public String deleteCard(@PathVariable int cardId) {
+        Card card = this.cardService.getCardById(cardId);
+        if (card == null) {
+            return "redirect:/not-found";
+        }
+        this.cardService.deleteCard(cardId);
         return "redirect:/";
     }
 
-
-
+    @GetMapping("/{cardId}")
+    public String getCardDetailsPage(@PathVariable int cardId, Model model){
+        Card card = cardService.getCardById(cardId);
+        if(card == null){
+            return "redirect:/card/not-found";
+        }
+        model.addAttribute("card", card);
+        return "cardDetails";
+    }
 
 }

@@ -4,5 +4,5 @@ public enum TypeOfCard {
     POKEMON,
     YU_GI_OH,
     DRAGON_BALL,
-    OTHER;
+    OTHER,
 }

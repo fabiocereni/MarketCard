@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <title>Marketplace card</title>
+
     <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
-    <link rel="stylesheet" href="/CSS/styleIndex.css">
-    <link rel="stylesheet" href="/CSS/styleSellCard.css">
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Marketplace card">
     <meta name="keywords" content="pokemon, card, marketplace">
     <meta name="author" content="Fabio Cereni">
 
-    <title>Marketplace card</title>
+    <link rel="stylesheet" th:href="@{/css/styleIndex.css}">
+    <link rel="stylesheet" th:href="@{/css/styleSellCard.css}">
 </head>
 <body>
     
@@ -21,40 +21,43 @@
 
 
     <nav>
-        <a class="otherPage" href="/">Home</a>
-        <a class="currentPage">Sell a card</a>
-        <a class="otherPage" href="/cardSale1Details.html">Card 1 details</a>
-        <a class="otherPage" href="/cardSale2Details.html">Card 2 details</a>
-        <a class="otherPage" href="/cardSale3Details.html">Card 3 details</a>
+        <a class="otherPage" th:href="@{/}">Home</a>
+        <a class="currentPage" href="#">Sell a card</a>
+        <div>
+            <a th:href="@{/register}" class="buttonRegister">Register</a>
+        </div>
     </nav>
     
 
     <main>
         <h2>Sell a card</h2>
-        <form method="post">
+        <form method="post" th:action="@{/card/new}" th:object="${card}" enctype="multipart/form-data">
             <fieldset>
                 <legend>New card</legend>
 
                 <label for="fname">card name</label>
-                <input type="text" name="name" id="fname" placeholder="insert name"><br><br>
+                <input type="text" name="name" id="fname" placeholder="insert name" th:field="*{name}"><br><br>
                 <label for="fauthor">author</label>
-                <input type="text" name="author" id="fauthor" placeholder="insert author"><br><br>
+                <input type="text" name="author" id="fauthor" placeholder="insert author" th:field="*{author}"><br><br>
                 <label for="fdate">date</label>
-                <input type="date" name="date" id="fdate"><br><br>
-                <label for="fcondition">condition</label>
-                
-                <select name="condition" id="condition">
-                    <option value="MINT">Mint</option>
-                    <option value="NEAR_MINT">Near Mint</option>
-                    <option value="EXCELLENT">Excellent</option>
-                    <option value="GOOD">Good</option>
-                    <option value="LIGHT_PLAYED">Light Played</option>
-                    <option value="PLAYED">Played</option>
-                    <option value="POOR">Poor</option>
+                <input type="date" name="date" id="fdate" th:field="*{date}"><br><br>
+                <label for="condition">condition</label>
+
+                <select name="condition" id="condition" th:field="*{condition}">
+                    <option th:each="conditionOpt : ${T(ch.supsi.web.cardgames.model.CardCondition).values()}"
+                            th:value="${conditionOpt}"
+                            th:text="${conditionOpt}">Mint</option>
                 </select><br><br>
 
+                <label for="condition">Card Type:</label>
+                <select th:field="*{type}" id="type">
+                    <option th:each="typeOpt : ${T(ch.supsi.web.cardgames.model.TypeOfCard).values()}"
+                            th:value="${typeOpt}"
+                            th:text="${typeOpt}">Pokemon</option>
+                </select>
+
                 <label for="fdescription">description</label>
-                <textarea name="description" id="fdescription" placeholder="insert description"></textarea><br><br>
+                <textarea name="description" id="fdescription" placeholder="insert description" th:field="*{description}"></textarea><br><br>
 
                 <label for="ffile">image</label>
                 <input type="file" name="ffile" id="ffile" accept="image/*"><br><br>

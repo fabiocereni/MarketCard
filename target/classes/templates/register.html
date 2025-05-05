@@ -1,21 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <title>Login</title>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
     <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
-    <link rel="stylesheet" type="text/css" href="CSS/styleIndex.css">
-    <link rel="stylesheet" type="text/css" href="CSS/styleRegister.css">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Marketplace card">
     <meta name="keywords" content="pokemon, card, marketplace">
     <meta name="author" content="Fabio Cereni">
 
-    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/styleIndex.css}">
+    <link rel="stylesheet" th:href="@{/css/styleRegister.css}">
+    <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css}">
+
 </head>
 <body>
     
@@ -25,11 +24,8 @@
     </header>
 
     <nav>
-        <a class="otherPage" href="/">Home</a>
-        <a class="otherPage" href="/card/new">Sell a card</a>
-        <a class="otherPage" href="cardSale1Details.html">Card 1 details</a>
-        <a class="otherPage" href="cardSale2Details.html">Card 2 details</a>
-        <a class="otherPage" href="cardSale3Details.html">Card 3 details</a>
+        <a class="otherPage" th:href="@{/}">Home</a>
+        <a class="otherPage" th:href="@{/card/new}">Sell a card</a>
     </nav>
 
     <main class="main__register">
@@ -43,7 +39,7 @@
                 <input class="input__text form__input" type="password" name="password" id="password" placeholder="password" required>
                 <input class="input__text form__input" type="password" name="passwordConfirm" id="passwordConfirm" placeholder="passwordConfirm" required>
                 <button type="submit" id="button__register" style="display:none;">Register</button>
-                <script src="JS/validation.js"></script>
+                <script th:src="@{/scripts/validation.js}"></script>
             </form>
         </div>
 

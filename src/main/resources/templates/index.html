@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
-    <link rel="stylesheet" type="text/css" href="/CSS/styleIndex.css">
+    <title>Marketplace card</title>
 
+    <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Marketplace card">
     <meta name="keywords" content="pokemon, card, marketplace">
     <meta name="author" content="Fabio Cereni">
 
-    <title>Marketplace card</title>
+    <!-- Link for using bootstrap -->
+    <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/styleIndex.css}">
+    <link rel="stylesheet" th:href="@{/css/styleCards.css}">
 </head>
 <body>
     
@@ -20,19 +24,33 @@
 
     <nav>
         <a class="currentPage" href="#">Home</a>
-        <a class="otherPage" href="./card/new">Sell a card</a>
+        <a class="otherPage" th:href="@{/card/new}">Sell a card</a>
         <div>
-            <a href="/register.html" class="buttonRegister">Login</a>
+            <a th:href="@{/register}" class="buttonRegister">Register</a>
         </div>
     </nav>
 
     <main>
         <h2>Card announcements</h2>
         <ul>
-            <li th:each="card : ${cards}">
-                <a href="#">
-                    <h4 th:text="${card.name}">Card Name</h4>
-                    <p th:text="${card.description}">Card Description</p>
+            <li>
+                <a th:each="card : ${cards}" th:href="@{'/card/' + ${card.id}}">
+                    <div class="card" style="width: 18rem; margin-bottom: 50px">
+                        <img th:src="${card.imagePath}" class="card-img-top" alt="vuoto">
+                        <div class="card-body">
+                            <h5 class="card-title" th:text="${card.name}">Card title</h5>
+                            <p class="card-text" th:text="${card.description}">Some quick example text to build on the card title and make up the bulk of the card’s content.</p>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item" th:text="${card.condition}">An item</li>
+                            <li class="list-group-item" th:text="${card.author}">A second item</li>
+                            <li class="list-group-item" th:text="${card.date}">A third item</li>
+                        </ul>
+                        <div class="card-body">
+                            <a href="#" class="card-link">Card link</a>
+                            <a href="#" class="card-link">Another link</a>
+                        </div>
+                    </div>
                 </a>
             </li>
         </ul>
@@ -58,7 +76,7 @@
 
     <footer>
         <hr>
-        <p>Card online shop - Copyleft CC-by 2025 by Fabio Cereni</p>
+            <p>Card online shop - Copyleft CC-by 2025 by Fabio Cereni</p>
         <hr>
     </footer>
 
