@@ -5,26 +5,34 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
 
-@Getter @Setter @AllArgsConstructor @NoArgsConstructor @ToString
+@Getter @Setter @NoArgsConstructor @ToString
 public class Card {
 
     private int id;
+
     private String name;
+
     private String description;
+
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date date;
-    private String author;
-    private CardCondition condition;
-    private TypeOfCard typeOfCard;
-    private String imageOfCard;
 
-    public Card(String name, String description, Date date, String author, CardCondition condition, TypeOfCard typeOfCard, String imageOfCard) {
+    private String author;
+
+    private String imagePath;
+
+    private CardCondition condition;
+
+    private TypeOfCard type;
+
+    public Card(int id, String name, String description, Date date, String author, String imagePath , CardCondition condition, TypeOfCard type) {
+        this.id = id;
         this.name = name;
         this.description = description;
         this.date = date;
         this.author = author;
         this.condition = condition;
-        this.typeOfCard = typeOfCard;
-        this.imageOfCard = imageOfCard;
+        this.type = type;
+        this.imagePath = imagePath;
     }
 }
