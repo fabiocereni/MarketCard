@@ -1,0 +1,16 @@
+<div class="w-100 h-100 grid-setting" th:fragment="announcements">
+    <h2 class="title_announcements">Announcements</h2>
+    <div class="d-flex flex-wrap justify-content-center gap-5 m-2 me-5 ms-5 mb-5">
+        <div class="card p-2" style="width: 225px;" th:each="card : ${cards}">
+            <img th:src="@{${card.imagePath}}" alt="Card image" class="card-img-top w-100">
+            <div class="card-body">
+                <h5 class="card-title" th:text="${card.name}">Card title</h5>
+            </div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item" th:text="${card.author}">An item</li>
+                <li class="list-group-item" th:text="${card.date}">A second item</li>
+                <li class="list-group-item" th:text="${card.type}">A third item</li>
+            </ul>
+        </div>
+    </div>
+</div>

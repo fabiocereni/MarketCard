@@ -1,0 +1,28 @@
+<!-- segments.html -->
+
+<!-- Header fragment -->
+<header th:fragment="header">
+  <img class="logo_header" th:src="@{/image/logo.png}" alt="logo">
+  <nav>
+    <a class="link-effect" th:href="@{/}">Home</a>
+    <a class="link-effect" th:href="@{/card/new}">Sell Cards</a>
+    <a th:href="@{/register}"><img class="buttonRegister" th:src="@{/image/register.png}" alt="register"></a>
+  </nav>
+</header>
+
+<!-- Aside fragment -->
+<aside th:fragment="aside">
+  <div class="title_aside">
+    <h3>News</h3>
+  </div>
+  <div class="text_aside">
+    <p># PP3 - Add validation register using js</p>
+    <p># PP2 - Add style to HTML pages</p>
+    <p># PP1 - Create HTML pages</p>
+  </div>
+</aside>
+
+<!-- Footer fragment -->
+<footer th:fragment="footer">
+  <p>Card online shop - Copyleft CC-by 2025 by Fabio Cereni</p>
+</footer>

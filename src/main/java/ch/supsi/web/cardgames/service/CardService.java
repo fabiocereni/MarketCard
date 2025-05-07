@@ -11,10 +11,10 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
 import java.io.IOException;
-import java.lang.reflect.Type;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -29,20 +29,13 @@ public class CardService {
     @Value("${upload.path}")
     private String uploadPath;
 
-    @PostConstruct
-    public void init() {
-        if (listCards.isEmpty()) {
-            listCards.add(new Card(UUID.randomUUID().hashCode(),"bulbasaur", "Holographic Pikachu V card featuring the iconic electric Pokémon with enhanced attacks and 170 HP. Shows Pikachu surrounded by lightning bolts with vibrant yellow artwork.", new Date(), "Ash", "/images/bulbasaur.png", CardCondition.MINT, TypeOfCard.POKEMON));
-            listCards.add(new Card(UUID.randomUUID().hashCode(),"charmander", "Rare Charizard card from the Pokémon 151 collection depicting the fire dragon with spread wings and blazing flame tail. Features high HP and the powerful 'Royal Blaze' attack", new Date(), "Ash","/images/charmander.png",CardCondition.NEAR_MINT, TypeOfCard.POKEMON));
-        }
-    }
-
     public Card getCardById(int id) {
         return listCards.stream().filter(card -> card.getId() == id).findFirst().orElse(null);
     }
 
     public void saveCard(Card card) {
-        card.setImagePath("/images/bulbasaur.png");
+        card.setId(UUID.randomUUID().hashCode());
+        card.setImagePath(card.getImagePath());
         listCards.add(card);
     }
 
@@ -65,18 +58,22 @@ public class CardService {
     }
 
     public String saveImage(MultipartFile file) {
-        File uploadDir = new File(uploadPath);
-        if (!uploadDir.exists()) {
-            uploadDir.mkdirs();
-        }
+        String uploadDir = "src/main/resources/static/image";
         String fileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
-        Path path = Paths.get(uploadPath, fileName);
 
         try {
-            Files.copy(file.getInputStream(), path);
+            Path uploadPath = Paths.get(uploadDir);
+            if (!Files.exists(uploadPath)) {
+                Files.createDirectories(uploadPath);
+            }
+
+            Files.copy(file.getInputStream(), uploadPath.resolve(fileName), StandardCopyOption.REPLACE_EXISTING);
+
+            // 🔥 Questo è il path visibile dal browser!
+            return "/image/" + fileName;
+
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Errore nel salvataggio immagine", e);
         }
-        return "/images/" + fileName;
     }
 }

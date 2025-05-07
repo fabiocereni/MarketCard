@@ -10,15 +10,15 @@ document.addEventListener("DOMContentLoaded", function() {
     let submitButton = document.createElement("button");
     submitButton.textContent = "Register";
     submitButton.type = "submit";
-    submitButton.className = "button__submit";
+    submitButton.className = "btn btn-primary";
     submitButton.style.display = "none";
 
     container.appendChild(submitButton);
 
     // Function to validate the form
     function validateForm() {
-        let firstName = document.getElementById("First Name").value;
-        let lastName = document.getElementById("Last Name").value;
+        let firstName = document.getElementById("firstName").value;
+        let lastName = document.getElementById("lastName").value;
         let username = document.getElementById("username").value;
         let password = document.getElementById("password").value;
         let passwordConfirm = document.getElementById("passwordConfirm").value;
@@ -46,6 +46,7 @@ document.addEventListener("DOMContentLoaded", function() {
         alert("Registration successful!");
         form.reset();
         submitButton.style.display = "none";
+        location.href = "/";
     });
 
 

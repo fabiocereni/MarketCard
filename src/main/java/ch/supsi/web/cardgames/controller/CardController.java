@@ -6,10 +6,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Date;
-
 @Controller
-@RequestMapping("/card")
 public class CardController {
 
     private final CardService cardService;
@@ -23,14 +20,18 @@ public class CardController {
         return "/card-not-found";
     }
 
-    @GetMapping("/new")
+    @GetMapping("/card/new")
     public String createCard(Model model) {
         model.addAttribute("card", new Card());
         return "cardSaleForm";
     }
 
-    @PostMapping("/new")
+    @PostMapping("/card/new")
     public String createCard(Card card) {
+        if (card.getImage() != null && !card.getImage().isEmpty()) {
+            String imagePath = cardService.saveImage(card.getImage());
+            card.setImagePath(imagePath);
+        }
         this.cardService.saveCard(card);
         return "redirect:/";
     }
