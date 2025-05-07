@@ -1,56 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Login</title>
+    <title>Marketplace card</title>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Marketplace card">
     <meta name="keywords" content="pokemon, card, marketplace">
     <meta name="author" content="Fabio Cereni">
 
-    <link rel="stylesheet" th:href="@{/css/styleIndex.css}">
-    <link rel="stylesheet" th:href="@{/css/styleRegister.css}">
-    <link rel="stylesheet" th:href="@{https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css}">
+    <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/styleSellCards.css}">
 
 </head>
 <body>
-    
-    <header>
-        <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/International_Pok%C3%A9mon_logo.svg/1200px-International_Pok%C3%A9mon_logo.svg.png" alt="pokemon">
-        <h1>Marketplace card</h1>
-    </header>
 
-    <nav>
-        <a class="otherPage" th:href="@{/}">Home</a>
-        <a class="otherPage" th:href="@{/card/new}">Sell a card</a>
-    </nav>
+    <div th:replace="fragments :: header"></div>
 
-    <main class="main__register">
+    <main>
+        <section class="col-1 w-100 h-100 d-flex align-items-center justify-content-center">
+            <form action="#" class="w-50 row g-3 mt-4 mb-4 bg-transparent-50 p-3 rounded-2 text-white" id="form__register">
+                <h2>Registration</h2>
+                <div class="col-md-6">
+                    <label for="firstName" class="form-label">First Name</label>
+                    <input type="text" class="form-control form__input" id="firstName" name="firstName" placeholder="First Name" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="lastName" class="form-label">Last Name</label>
+                    <input type="text" class="form-control form__input" id="lastName" name="lastName" placeholder="Last Name" required>
+                </div>
+                <div class="col-md-12">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control form__input" id="username" name="username" placeholder="username" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control form__input" id="password" name="password" placeholder="password" required>
+                </div>
+                <div class="col-md-6">
+                    <label for="passwordConfirm" class="form-label">Password Confirm</label>
+                    <input type="password" class="form-control form__input" id="passwordConfirm" name="passwordConfirm" placeholder="Password Confirm" required>
+                </div>
 
-        <div class="registration">
-            <h2>Registration</h2>
-            <form action="#" method="post" id="form__register">
-                <input class="input__text form__input" type="text" name="First Name" id="First Name" placeholder="First Name" required>
-                <input class="input__text form__input" type="text" name="Last Name" id="Last Name" placeholder="Last Name" required>
-                <input class="input__text form__input" type="text" name="username" id="username" placeholder="username" required>
-                <input class="input__text form__input" type="password" name="password" id="password" placeholder="password" required>
-                <input class="input__text form__input" type="password" name="passwordConfirm" id="passwordConfirm" placeholder="passwordConfirm" required>
-                <button type="submit" id="button__register" style="display:none;">Register</button>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary" id="button__register" style="display:none;">Register</button>
+                </div>
                 <script th:src="@{/scripts/validation.js}"></script>
             </form>
-        </div>
+        </section>
 
+        <div th:replace="fragments :: aside"></div>
     </main>
 
-
-    <footer>
-        <hr>
-        <p>Card online shop - Copyleft CC-by 2025 by Fabio Cereni</p>     
-        <hr>
-    </footer>
+    <div th:replace="fragments :: footer"></div>
 
 </body>
 </html>

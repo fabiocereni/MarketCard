@@ -1,0 +1,4 @@
+.bg-transparent-50 {
+    background-color: rgba(97, 0, 0, 0.4);
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.5), -4px -4px 10px rgba(0, 0, 0, 0.2);
+}
