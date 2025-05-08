@@ -5,8 +5,12 @@ import ch.supsi.web.cardgames.service.CardService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
 
 @Controller
+@RequestMapping("/card")
 public class CardController {
 
     private final CardService cardService;
@@ -20,17 +24,16 @@ public class CardController {
         return "/card-not-found";
     }
 
-    @GetMapping("/card/new")
+    @GetMapping("/new")
     public String createCard(Model model) {
         model.addAttribute("card", new Card());
         return "cardSaleForm";
     }
 
-    @PostMapping("/card/new")
-    public String createCard(Card card) {
-        if (card.getImage() != null && !card.getImage().isEmpty()) {
-            String imagePath = cardService.saveImage(card.getImage());
-            card.setImagePath(imagePath);
+    @PostMapping("/new")
+    public String createCard(@ModelAttribute Card card, @RequestParam("image") MultipartFile imageFile) throws IOException {
+        if (!imageFile.isEmpty()) {
+            card.setImageData(imageFile.getBytes());
         }
         this.cardService.saveCard(card);
         return "redirect:/";

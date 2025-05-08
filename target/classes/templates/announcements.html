@@ -2,7 +2,7 @@
     <h2 class="title_announcements">Announcements</h2>
     <div class="d-flex flex-wrap justify-content-center gap-5 m-2 me-5 ms-5 mb-5">
         <div class="card p-2" style="width: 225px;" th:each="card : ${cards}">
-            <img th:src="@{${card.imagePath}}" alt="Card image" class="card-img-top w-100">
+            <img th:src="@{${card.base64Image}}" th:alt="${card.name}" class="card-img-top w-100">
             <div class="card-body">
                 <h5 class="card-title" th:text="${card.name}">Card title</h5>
             </div>
