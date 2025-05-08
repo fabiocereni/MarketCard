@@ -17,16 +17,16 @@ public class MainController {
         this.cardService = cardService;
     }
 
-    @GetMapping("/")
-    public String getHomePage(Model model) {
-        model.addAttribute("cards", cardService.getListCards());
-        return "index";
-    }
-
     @GetMapping("/api/cards")
     @ResponseBody
     public List<Card> index() {
-        return cardService.getListCards();
+        return cardService.getCards();
+    }
+
+    @GetMapping("/")
+    public String getHomePage(Model model) {
+        model.addAttribute("cards", cardService.getCards());
+        return "index";
     }
 
     @GetMapping("/register")

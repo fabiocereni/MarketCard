@@ -24,27 +24,25 @@ import java.util.UUID;
 public class CardService {
 
     @Getter
-    private final List<Card> listCards = new ArrayList<>();
+    private final List<Card> cards = new ArrayList<>();
 
     @Value("${upload.path}")
     private String uploadPath;
 
     public Card getCardById(int id) {
-        return listCards.stream().filter(card -> card.getId() == id).findFirst().orElse(null);
+        return cards.stream().filter(card -> card.getId() == id).findFirst().orElse(null);
     }
 
     public void saveCard(Card card) {
-        card.setId(UUID.randomUUID().hashCode());
-        card.setImagePath(card.getImagePath());
-        listCards.add(card);
+        cards.add(card);
     }
 
     public void deleteCard(int idCard) {
-        this.listCards.removeIf(card -> card.getId() == idCard);
+        this.cards.removeIf(card -> card.getId() == idCard);
     }
 
     public void updateCard(Card newCard, Card oldCard) {
-        this.listCards.stream()
+        this.cards.stream()
                 .filter(card -> card.getId() == oldCard.getId())
                 .findFirst()
                 .ifPresent(card -> {
@@ -58,22 +56,21 @@ public class CardService {
     }
 
     public String saveImage(MultipartFile file) {
-        String uploadDir = "src/main/resources/static/image";
-        String fileName = UUID.randomUUID() + "_" + file.getOriginalFilename();
+        File uploadDir = new File(uploadPath);
+        if (!uploadDir.exists()) {
+            uploadDir.mkdirs();
+        }
+
+        String filename = UUID.randomUUID() + "_" + file.getOriginalFilename();
+        Path path = Paths.get(uploadPath, filename);
 
         try {
-            Path uploadPath = Paths.get(uploadDir);
-            if (!Files.exists(uploadPath)) {
-                Files.createDirectories(uploadPath);
-            }
-
-            Files.copy(file.getInputStream(), uploadPath.resolve(fileName), StandardCopyOption.REPLACE_EXISTING);
-
-            // 🔥 Questo è il path visibile dal browser!
-            return "/image/" + fileName;
-
+            Files.copy(file.getInputStream(), path);
         } catch (IOException e) {
-            throw new RuntimeException("Errore nel salvataggio immagine", e);
+            throw new RuntimeException(e);
         }
+
+        return "/image/"+ filename;
+
     }
 }

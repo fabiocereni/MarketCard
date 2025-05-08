@@ -20,22 +20,29 @@ public class Card {
 
     private String author;
 
-    private MultipartFile image;
-    private String imagePath;
+    private byte[] imageData;
 
     private CardCondition condition;
 
     private TypeOfCard type;
 
-    public Card(int id, String name, String description, LocalDate date, String author, MultipartFile image, String imagePath, CardCondition condition, TypeOfCard type) {
+    public Card(int id, String name, String description, LocalDate date, String author, byte[] imageData, CardCondition condition, TypeOfCard type) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.date = date;
         this.author = author;
-        this.image = image;
-        this.imagePath = imagePath;
+        this.imageData = imageData;
         this.condition = condition;
         this.type = type;
     }
+
+    public String getBase64Image() {
+        if (imageData == null) {
+            return "";
+        }
+        return "data:image/jpeg;base64," + java.util.Base64.getEncoder().encodeToString(imageData);
+    }
+
+
 }
