@@ -20,7 +20,7 @@
 
     <div th:replace="fragments :: header"></div>
 
-    <main>
+    <main th:style="'background-image: url(' + @{/image/background.jpg} + ');'">
         <div th:replace="announcements :: announcements"></div>
         <div th:replace="fragments :: aside"></div>
     </main>
