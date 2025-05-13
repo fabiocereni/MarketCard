@@ -20,12 +20,12 @@ public class MainController {
     @GetMapping("/api/cards")
     @ResponseBody
     public List<Card> index() {
-        return cardService.getCards();
+        return cardService.getAllCards();
     }
 
     @GetMapping("/")
     public String getHomePage(Model model) {
-        model.addAttribute("cards", cardService.getCards());
+        model.addAttribute("cards", cardService.getAllCards());
         return "index";
     }
 

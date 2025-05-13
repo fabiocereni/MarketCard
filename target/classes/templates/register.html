@@ -19,9 +19,9 @@
 
     <div th:replace="fragments :: header"></div>
 
-    <main>
+    <main th:style="'background-image: url(' + @{/image/background.jpg} + ');'">
         <section class="col-1 w-100 h-100 d-flex align-items-center justify-content-center">
-            <form action="#" class="w-50 row g-3 mt-4 mb-4 bg-transparent-50 p-3 rounded-2 text-white" id="form__register">
+            <form action="#" class="w-50 row g-3 mt-4 mb-4 bg-transparent-70 p-3 rounded-2 text-white" id="form__register">
                 <h2>Registration</h2>
                 <div class="col-md-6">
                     <label for="firstName" class="form-label">First Name</label>
