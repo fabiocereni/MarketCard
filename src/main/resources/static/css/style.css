@@ -135,3 +135,7 @@ aside {
     width: 30px;
     height: auto;
 }
+
+.bg-transparent-card {
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.6), -4px -4px 10px rgba(0, 0, 0, 0.4);
+}

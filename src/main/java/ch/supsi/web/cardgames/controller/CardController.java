@@ -34,13 +34,15 @@ public class CardController {
     public String createCard(@ModelAttribute Card card, @RequestParam("image") MultipartFile imageFile) throws IOException {
         if (!imageFile.isEmpty()) {
             card.setImageData(imageFile.getBytes());
+        } else {
+            card.setImageData(card.getDefaultImage());
         }
         this.cardService.saveCard(card);
         return "redirect:/";
     }
 
     @GetMapping("/{cardId}/delete")
-    public String deleteCard(@PathVariable int cardId) {
+    public String deleteCard(@PathVariable Long cardId) {
         Card card = this.cardService.getCardById(cardId);
         if (card == null) {
             return "redirect:/not-found";
@@ -50,13 +52,19 @@ public class CardController {
     }
 
     @GetMapping("/{cardId}")
-    public String getCardDetailsPage(@PathVariable int cardId, Model model){
+    public String getCardDetailsPage(@PathVariable Long cardId, Model model){
         Card card = cardService.getCardById(cardId);
         if(card == null){
-            return "redirect:/card/not-found";
+            return "redirect:/not-found";
         }
         model.addAttribute("card", card);
         return "cardDetails";
+    }
+
+    @GetMapping("/")
+    public String listCards(Model model) {
+        model.addAttribute("cards", this.cardService.getAllCards());
+        return "index";
     }
 
 }

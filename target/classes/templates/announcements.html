@@ -1,15 +1,19 @@
 <div class="w-100 h-100 grid-setting" th:fragment="announcements">
     <h2 class="title_announcements">Announcements</h2>
     <div class="d-flex flex-wrap justify-content-center gap-5 m-2 me-5 ms-5 mb-5">
-        <div class="card p-2" style="width: 225px;" th:each="card : ${cards}">
-            <img th:src="@{${card.base64Image}}" th:alt="${card.name}" class="card-img-top w-100">
-            <div class="card-body">
-                <h5 class="card-title" th:text="${card.name}">Card title</h5>
+        <div class="card m-2 zoom-img bg-transparent-card" style="width: 225px; height: 475px;" th:each="card : ${cards}">
+            <div class="card-title d-flex align-items-center justify-content-center">
+                <h5 class="m-0"><strong th:text="${card.name}">Card title</strong></h5>
             </div>
+            <a href="/" class="d-flex align-items-center justify-content-center mb-2">
+                <img th:src="@{${card.base64Image}}" th:alt="${card.name}" class="card-size">
+            </a>
             <ul class="list-group list-group-flush">
-                <li class="list-group-item" th:text="${card.author}">An item</li>
-                <li class="list-group-item" th:text="${card.date}">A second item</li>
-                <li class="list-group-item" th:text="${card.type}">A third item</li>
+                <li class="list-group-item" th:utext="'<strong>Author:</strong> ' + ${card.author}">An item</li>
+                <li class="list-group-item" th:utext="'<strong>Date:</strong> ' + ${card.date}">A second item</li>
+                <li class="list-group-item" th:text="${card.type}"
+                    th:style="'background-color:' + ${card.type.color}">
+                >A third item</li>
             </ul>
         </div>
     </div>
