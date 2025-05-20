@@ -45,7 +45,7 @@
                 </div>
                 <div class="col-md-4">
                     <label for="condition" class="form-label">Condition</label>
-                    <select id="condition" class="form-select" th:field="*{cardCandition}">
+                    <select id="condition" class="form-select" th:field="*{cardCondition}">
                         <option th:each="conditionOpt : ${T(ch.supsi.web.cardgames.model.CardCondition).values()}"
                                 th:value="${conditionOpt}"
                                 th:text="${conditionOpt}" selected>Choose...</option>

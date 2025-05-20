@@ -34,7 +34,7 @@ public class Card {
     private byte[] imageData;
 
     @Enumerated(EnumType.STRING)
-    private CardCondition cardCandition;
+    private CardCondition cardCondition;
 
     @Enumerated(EnumType.STRING)
     private TypeOfCard type;
@@ -45,7 +45,7 @@ public class Card {
         this.description = description;
         this.date = date;
         this.author = author;
-        this.cardCandition = condition;
+        this.cardCondition = condition;
         this.type = type;
         this.imageData = imageData == null ? getDefaultImage() : imageData;
     }

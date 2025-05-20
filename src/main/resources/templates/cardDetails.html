@@ -33,7 +33,7 @@
             <h5 class="card-title d-flex align-items-center" th:text="${card.name} + ' (' + ${card.author} + ')'">Card title</h5>
             <p class="card-text" th:text="${card.description}">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
             <div class="w-100 d-inline-flex justify-content-center align-content-between gap-lg-5">
-              <p class="p-2" th:text="${card.cardCandition}">condition</p>
+              <p class="p-2" th:text="${card.cardCondition}" th:style="'background-color:' + ${card.cardCondition.colorHex}">condition</p>
               <p class="p-2" th:text="${card.type}" th:style="'background-color:' + ${card.type.color}">type</p>
             </div>
             <p th:text="${card.date}">date</p>
