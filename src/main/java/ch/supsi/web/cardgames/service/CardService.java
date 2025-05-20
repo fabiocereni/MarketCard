@@ -70,7 +70,7 @@ public class CardService {
             card.setDescription(newCard.getDescription());
             card.setDate(newCard.getDate());
             card.setType(newCard.getType());
-            card.setCardCandition(newCard.getCardCandition());
+            card.setCardCondition(newCard.getCardCondition());
             card.setImageData(newCard.getImageData());
             cardRepository.save(card);
         }
