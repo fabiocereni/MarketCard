@@ -24,6 +24,16 @@ public class CardController {
         return "/card-not-found";
     }
 
+    @GetMapping("/{idCard}")
+    public String getCardDetailsPage(@PathVariable Long idCard, Model model) {
+        Card card = cardService.getCardById(idCard);
+        if (card == null) {
+            return "redirect:/card/not-found";
+        }
+        model.addAttribute("card", card);
+        return "cardDetails";
+    }
+
     @GetMapping("/new")
     public String createCard(Model model) {
         model.addAttribute("card", new Card());
@@ -49,16 +59,6 @@ public class CardController {
         }
         this.cardService.deleteCard(cardId);
         return "redirect:/";
-    }
-
-    @GetMapping("/{cardId}")
-    public String getCardDetailsPage(@PathVariable Long cardId, Model model){
-        Card card = cardService.getCardById(cardId);
-        if(card == null){
-            return "redirect:/not-found";
-        }
-        model.addAttribute("card", card);
-        return "cardDetails";
     }
 
     @GetMapping("/")
