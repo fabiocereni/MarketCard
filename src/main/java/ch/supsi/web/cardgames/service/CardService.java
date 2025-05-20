@@ -29,6 +29,7 @@ public class CardService {
         this.cardRepository = cardRepository;
     }
 
+    /*
     @PostConstruct
     public void init() {
         if (cardRepository.count() < 5) {
@@ -42,7 +43,7 @@ public class CardService {
                 throw new RuntimeException("Failed to load initial card images", e);
             }
         }
-    }
+    }*/
 
     public List<Card> getAllCards() {
         return cardRepository.findAll();
