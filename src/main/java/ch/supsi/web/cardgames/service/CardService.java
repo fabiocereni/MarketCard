@@ -7,6 +7,7 @@ import ch.supsi.web.cardgames.repository.CardRepository;
 import jakarta.annotation.PostConstruct;
 import lombok.Getter;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -29,21 +30,18 @@ public class CardService {
         this.cardRepository = cardRepository;
     }
 
-    /*
     @PostConstruct
     public void init() {
         if (cardRepository.count() < 5) {
             try {
-                cardRepository.save(new Card(null, "Red Eyes Black Dragon", "Red Eyes Black Dragon from Yu-Gi-Oh!.", new Date(), "Paso", Files.readAllBytes(Paths.get(uploadPath, "no-image-card.png")), CardCondition.MINT, TypeOfCard.YU_GI_OH));
-                cardRepository.save(new Card(null, "Blue-Eyes White Dragon", "Most iconic Yu-Gi-Oh! card", new Date(), "Kaiba", Files.readAllBytes(Paths.get(uploadPath, "no-image-card.png")), CardCondition.MINT, TypeOfCard.YU_GI_OH));
-                cardRepository.save(new Card(null, "Dark Magician", "Iconic spellcaster from Yu-Gi-Oh! with 2500 ATK and 2100 DEF. Shows the purple-robed magician wielding his staff, known for his powerful dark magic abilities.", new Date(), "Yugi", Files.readAllBytes(Paths.get(uploadPath, "no-image-card.png")), CardCondition.NEAR_MINT, TypeOfCard.YU_GI_OH));
-                cardRepository.save(new Card(null, "Pikachu", "Holographic Pikachu from Pokemon", new Date(), "Ash", Files.readAllBytes(Paths.get(uploadPath, "no-image-card.png")), CardCondition.MINT, TypeOfCard.POKEMON));
-                cardRepository.save(new Card(null, "Charizard", "Rare Charizard from Pokemon", new Date(), "Ash", Files.readAllBytes(Paths.get(uploadPath, "no-image-card.png")), CardCondition.NEAR_MINT, TypeOfCard.POKEMON));
+                cardRepository.save(new Card(null, "Red Eyes Black Dragon", "Red Eyes Black Dragon from Yu-Gi-Oh!.", new Date(), "Paso", new ClassPathResource("static/image/no-image-card.png").getInputStream().readAllBytes(), CardCondition.MINT, TypeOfCard.YU_GI_OH));
+                cardRepository.save(new Card(null, "Blue-Eyes White Dragon", "Most iconic Yu-Gi-Oh! card", new Date(), "Kaiba", new ClassPathResource("static/image/no-image-card.png").getInputStream().readAllBytes(), CardCondition.MINT, TypeOfCard.YU_GI_OH));
+                cardRepository.save(new Card(null, "Dark Magician", "Iconic spellcaster from Yu-Gi-Oh! with 2500 ATK and 2100 DEF. Shows the purple-robed magician wielding his staff, known for his powerful dark magic abilities.", new Date(), "Yugi", new ClassPathResource("static/image/no-image-card.png").getInputStream().readAllBytes(), CardCondition.NEAR_MINT, TypeOfCard.YU_GI_OH));
             } catch (IOException e) {
                 throw new RuntimeException("Failed to load initial card images", e);
             }
         }
-    }*/
+    }
 
     public List<Card> getAllCards() {
         return cardRepository.findAll();
