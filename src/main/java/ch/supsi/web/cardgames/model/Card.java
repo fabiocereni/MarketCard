@@ -26,7 +26,7 @@ public class Card {
     private String description;
 
     @DateTimeFormat(pattern = "yyyy-MM-dd")
-    private Date date;
+    private LocalDate date;
 
     private String author;
 
@@ -39,7 +39,7 @@ public class Card {
     @Enumerated(EnumType.STRING)
     private TypeOfCard type;
 
-    public Card(Long id, String name, String description, Date date, String author, byte[] imageData, CardCondition condition, TypeOfCard type) {
+    public Card(Long id, String name, String description, LocalDate date, String author, byte[] imageData, CardCondition condition, TypeOfCard type) {
         this.id = id;
         this.name = name;
         this.description = description;
