@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
 
     let form = document.getElementById("form__register");
     let container = document.querySelector("#form__register");
@@ -36,12 +36,12 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }
 
-    document.querySelectorAll(".form__input").forEach(function(input) {
+    document.querySelectorAll(".form__input").forEach(function (input) {
         input.addEventListener("input", validateForm);
     });
 
 
-    form.addEventListener("submit", function(event) {
+    form.addEventListener("submit", function (event) {
         event.preventDefault();
         alert("Registration successful!");
         form.reset();
