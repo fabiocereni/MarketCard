@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.text.ParseException;
 
 @Controller
 @RequestMapping("/card")
@@ -49,6 +50,35 @@ public class CardController {
         }
         this.cardService.saveCard(card);
         return "redirect:/";
+    }
+
+    @GetMapping("/{cardId}/edit")
+    public String getCardEditPage(@PathVariable long cardId, Model model) {
+        Card card = cardService.getCardById(cardId);
+        if (card == null) {
+            return "redirect:/card/not-found";
+        }
+        model.addAttribute("card", card);
+        return "editCardDetails";
+    }
+
+    @PostMapping("/{cardId}/edit")
+    public String editCard(@PathVariable long cardId,
+                           @ModelAttribute Card card,
+                           @RequestParam("image") MultipartFile imageFile) throws IOException, ParseException {
+        Card existingCard = cardService.getCardById(cardId);
+        if (existingCard == null) {
+            return "redirect:/card/not-found";
+        }
+
+        if (!imageFile.isEmpty()) {
+            card.setImageData(imageFile.getBytes());
+        } else {
+            card.setImageData(existingCard.getImageData());
+        }
+
+        this.cardService.updateCard(card, existingCard);
+        return "redirect:/card/" + cardId;
     }
 
     @GetMapping("/{cardId}/delete")

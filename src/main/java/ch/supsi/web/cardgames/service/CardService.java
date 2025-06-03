@@ -63,17 +63,14 @@ public class CardService {
     }
 
     public void updateCard(Card newCard, Card oldCard) {
-        Optional<Card> optionalCard = cardRepository.findById((long) oldCard.getId());
-        if (optionalCard.isPresent()) {
-            Card card = optionalCard.get();
-            card.setName(newCard.getName());
-            card.setDescription(newCard.getDescription());
-            card.setDate(newCard.getDate());
-            card.setType(newCard.getType());
-            card.setCardCondition(newCard.getCardCondition());
-            card.setImageData(newCard.getImageData());
-            cardRepository.save(card);
-        }
+        oldCard.setName(newCard.getName());
+        oldCard.setDescription(newCard.getDescription());
+        oldCard.setDate(newCard.getDate());
+        oldCard.setAuthor(newCard.getAuthor());
+        oldCard.setCardCondition(newCard.getCardCondition());
+        oldCard.setType(newCard.getType());
+        oldCard.setImageData(newCard.getImageData());
+        cardRepository.save(oldCard);
     }
 
 }
