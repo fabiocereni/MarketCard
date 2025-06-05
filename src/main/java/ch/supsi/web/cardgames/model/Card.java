@@ -11,7 +11,7 @@ import java.util.Base64;
 import java.util.Date;
 import java.util.Objects;
 
-@Getter @Setter @NoArgsConstructor @ToString
+@Getter @Setter @ToString
 @Entity
 @Table
 public class Card {
@@ -39,15 +39,22 @@ public class Card {
     @Enumerated(EnumType.STRING)
     private TypeOfCard type;
 
-    public Card(Long id, String name, String description, LocalDate date, String author, byte[] imageData, CardCondition condition, TypeOfCard type) {
-        this.id = id;
+    @ManyToOne
+    @JoinColumn(name = "owner_user_id")
+    private User ownerUser;
+
+    public Card() {
+    }
+
+    public Card(String name, String description, LocalDate date, String author, byte[] imageData, CardCondition cardCondition, TypeOfCard type, User ownerUser) {
         this.name = name;
         this.description = description;
         this.date = date;
         this.author = author;
-        this.cardCondition = condition;
-        this.type = type;
         this.imageData = imageData == null ? getDefaultImage() : imageData;
+        this.cardCondition = cardCondition;
+        this.type = type;
+        this.ownerUser = ownerUser;
     }
 
     public byte[] getDefaultImage() {
@@ -69,4 +76,5 @@ public class Card {
         }
         return "data:image/jpeg;base64," + Base64.getEncoder().encodeToString(imageData);
     }
+
 }

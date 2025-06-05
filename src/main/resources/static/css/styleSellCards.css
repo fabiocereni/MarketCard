@@ -2,3 +2,7 @@
     background-color: rgba(102, 146, 255, 0.93);
     box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.7), -4px -4px 10px rgba(0, 0, 0, 0.5);
 }
+
+.width-form-login {
+    width: 500px;
+}
