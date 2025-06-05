@@ -1,12 +1,9 @@
 package ch.supsi.web.cardgames.controller;
 
-import ch.supsi.web.cardgames.model.Card;
 import ch.supsi.web.cardgames.service.CardService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class MainController {
@@ -17,15 +14,9 @@ public class MainController {
         this.cardService = cardService;
     }
 
-    @GetMapping("/api/cards")
-    @ResponseBody
-    public List<Card> index() {
-        return cardService.getAllCards();
-    }
-
     @GetMapping("/")
-    public String getHomePage(Model model) {
-        model.addAttribute("cards", cardService.getAllCards());
+    public String index(Model model) {
+        model.addAttribute("cards", this.cardService.getAllCards());
         return "index";
     }
 
@@ -33,5 +24,6 @@ public class MainController {
     public String getRegisterPage(){
         return "register";
     }
+
 
 }

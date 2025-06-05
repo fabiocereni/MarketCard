@@ -31,6 +31,8 @@
     padding: 5px;
     background: rgba(228, 228, 228, 0.51);
     border-bottom: 0.5px solid black;
+}
 
-
+.box-shadow-card {
+    box-shadow: 4px 4px 10px rgba(255, 255, 255, 0.5), -4px -4px 10px rgba(255, 255, 255, 0.3);
 }
