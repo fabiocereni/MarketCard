@@ -15,13 +15,13 @@
     <link rel="stylesheet" th:href="@{/css/styleSellCards.css}">
 
 </head>
-<body>
+<body class="container-fluid">
 
     <div th:replace="fragments :: header"></div>
 
-    <main th:style="'background-image: url(' + @{/image/background.jpg} + ');'">
-        <section class="col-1 w-100 h-100 d-flex align-items-center justify-content-center">
-            <form action="#" class="w-50 row g-3 mt-4 mb-4 bg-transparent-70 p-3 rounded-2 text-white" id="form__register">
+    <main class="row main-height d-flex justify-content-center" th:style="'background-image: url(' + @{/image/bg.jpg} + ');'">
+        <section class="w-75 main-height d-flex align-items-center justify-content-center">
+            <form action="#" class="w-50 row g-3 bg-transparent-70 p-3 rounded-2 text-white" id="form__register">
                 <h2>Registration</h2>
                 <div class="col-md-6">
                     <label for="firstName" class="form-label">First Name</label>
@@ -44,14 +44,16 @@
                     <input type="password" class="form-control form__input" id="passwordConfirm" name="passwordConfirm" placeholder="Password Confirm" required>
                 </div>
 
+                <div>
+                    Do you have an account yet? <a href="#">login</a>
+                </div>
+
                 <div class="col-12">
                     <button type="submit" class="btn btn-primary" id="button__register" style="display:none;">Register</button>
                 </div>
                 <script th:src="@{/scripts/validation.js}"></script>
             </form>
         </section>
-
-        <div th:replace="fragments :: aside"></div>
     </main>
 
     <div th:replace="fragments :: footer"></div>

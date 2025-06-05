@@ -1,28 +1,72 @@
 <!-- segments.html -->
 
 <!-- Header fragment -->
-<header th:fragment="header">
-  <img class="logo_header" th:src="@{/image/logo.png}" alt="logo">
-  <nav>
-    <a class="link-effect" th:href="@{/}">Home</a>
-    <a class="link-effect" th:href="@{/card/new}">Sell Cards</a>
-    <a th:href="@{/register}"><img class="buttonRegister" th:src="@{/image/register.png}" alt="register"></a>
+<header class="row fs-5" th:fragment="header">
+  <nav class="navbar navbar-expand-md navbar-light color-navbar">
+    <div class="container-fluid">
+      <a class="navbar-brand ms-3 fw-bold text-white" th:href="@{/}">cardmarket</a>
+
+      <div class="collapse navbar-collapse justify-content-center" id="navbarContent">
+        <ul class="navbar-nav gap-1">
+          <li class="nav-item">
+            <a class="nav-link link-effect px-3 text-white" th:href="@{/}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link link-effect px-3 text-white" th:href="@{/card/new}">Sell Card</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="d-flex ms-auto">
+        <a class="btn btn-primary" th:href="@{/register}">Register</a>
+      </div>
+    </div>
   </nav>
 </header>
 
-<!-- Aside fragment -->
-<aside th:fragment="aside">
-  <div class="title_aside">
-    <h3>News</h3>
-  </div>
-  <div class="text_aside">
-    <p># PP3 - Add validation register using js</p>
-    <p># PP2 - Add style to HTML pages</p>
-    <p># PP1 - Create HTML pages</p>
-  </div>
-</aside>
 
-<!-- Footer fragment -->
-<footer th:fragment="footer">
-  <p>Card online shop - Copyleft CC-by 2025 by Fabio Cereni</p>
+
+<footer class="row bg-dark text-center text-white pt-3" th:fragment="footer">
+  <!-- Grid container -->
+  <div class="container p-4 pb-0">
+    <!-- Section: Form -->
+    <section class="">
+      <form action="">
+        <!--Grid row-->
+        <div class="row d-flex justify-content-center">
+          <!--Grid column-->
+          <div class="col-auto">
+            <p class="pt-2">
+              <strong>Sign up for our newsletter</strong>
+            </p>
+          </div>
+          <!--Grid column-->
+
+          <!--Grid column-->
+          <div class="col-md-5 col-12">
+            <!-- Email input -->
+            <div class="form-outline form-white mb-4">
+              <input type="email" id="form5Example2" class="form-control" placeholder="Enter email address" />
+            </div>
+          </div>
+          <!--Grid column-->
+
+          <!--Grid column-->
+          <div class="col-auto">
+            <!-- Submit button -->
+            <button type="submit" class="btn btn-outline-light mb-4">Subscribe</button>
+          </div>
+          <!--Grid column-->
+        </div>
+        <!--Grid row-->
+      </form>
+    </section>
+    <!-- Section: Form -->
+  </div>
+  <!-- Grid container -->
+  <!-- Copyright -->
+  <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+    Card online shop - Copyleft CC-by 2025 by Fabio Cereni
+  </div>
+  <!-- Copyright -->
 </footer>

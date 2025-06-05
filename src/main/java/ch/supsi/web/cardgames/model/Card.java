@@ -53,7 +53,7 @@ public class Card {
     public byte[] getDefaultImage() {
         String path = switch (type) {
             case POKEMON -> "static/image/retro-pokemon.jpg";
-            case DRAGON_BALL, OTHER -> "static/image/no-image-card.png";
+            case DRAGON_BALL, OTHER -> "static/image/no-found-retro.jpg";
             case YU_GI_OH -> "static/image/retro-yugioh.jpg";
         };
         try {

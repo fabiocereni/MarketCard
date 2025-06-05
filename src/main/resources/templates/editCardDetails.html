@@ -15,60 +15,73 @@
     <link rel="stylesheet" th:href="@{/css/styleSellCards.css}">
 
 </head>
-<body>
+<body class="container-fluid">
 
 <div th:replace="fragments :: header"></div>
 
-<main th:style="'background-image: url(' + @{/image/background.jpg} + ');'">
-    <section class="col-1 w-100 h-100 d-flex align-items-center justify-content-center">
-        <form method="post" class="w-50 bg-transparent-70 row g-3 mt-4 mb-4 p-3 rounded-2 text-white" th:action="@{'/card/'+${card.id}+'/edit'}" th:object="${card}" enctype="multipart/form-data">
-            <h2>Sell a card</h2>
-            <div class="col-md-6">
-                <label for="nameCard" class="form-label">Name Card</label>
-                <input type="text" class="form-control" id="nameCard" th:field="*{name}">
-            </div>
-            <div class="col-md-6">
-                <label for="author" class="form-label">Author</label>
-                <input type="text" class="form-control" id="author" th:field="*{author}">
-            </div>
-            <div class="col-md-6">
-                <label for="date" class="form-label">Date</label>
-                <input type="date" class="form-control" id="date" th:field="*{date}">
-            </div>
-            <div class="col-md-6">
-                <label for="typeCard" class="form-label">Type Card</label>
-                <select id="typeCard" class="form-select"  th:field="*{type}">
-                    <option th:each="typeOpt : ${T(ch.supsi.web.cardgames.model.TypeOfCard).values()}"
-                            th:value="${typeOpt}"
-                            th:text="${typeOpt}" selected>Choose...</option>
-                </select>
-            </div>
-            <div class="col-md-4">
-                <label for="condition" class="form-label">Condition</label>
-                <select id="condition" class="form-select" th:field="*{cardCondition}">
-                    <option th:each="conditionOpt : ${T(ch.supsi.web.cardgames.model.CardCondition).values()}"
-                            th:value="${conditionOpt}"
-                            th:text="${conditionOpt}" selected>Choose...</option>
-                </select>
-            </div>
+<main class="row main-height">
+    <section class="col-10 pt-4" th:style="'background-image: url(' + @{/image/bg.jpg} + '); background-size: cover; background-position: center;'">
 
-            <div class="col-md-8">
-                <label for="image" class="form-label">Image</label>
-                <input type="file" class="form-control" id="image" name="image" accept="image/*">
-            </div>
+        <div class="w-100 h-100 grid-setting d-flex justify-content-center align-items-center">
+            <form method="post" class="w-50 bg-transparent-70 row g-3 mt-4 mb-4 p-3 rounded-2 text-white" th:action="@{'/card/'+${card.id}+'/edit'}" th:object="${card}" enctype="multipart/form-data">
+                <h2>Edit card</h2>
+                <div class="col-md-6">
+                    <label for="nameCard" class="form-label">Name Card</label>
+                    <input type="text" class="form-control" id="nameCard" th:field="*{name}">
+                </div>
+                <div class="col-md-6">
+                    <label for="author" class="form-label">Author</label>
+                    <input type="text" class="form-control" id="author" th:field="*{author}">
+                </div>
+                <div class="col-md-6">
+                    <label for="date" class="form-label">Date</label>
+                    <input type="date" class="form-control" id="date" th:field="*{date}">
+                </div>
+                <div class="col-md-6">
+                    <label for="typeCard" class="form-label">Type Card</label>
+                    <select id="typeCard" class="form-select"  th:field="*{type}">
+                        <option th:each="typeOpt : ${T(ch.supsi.web.cardgames.model.TypeOfCard).values()}"
+                                th:value="${typeOpt}"
+                                th:text="${typeOpt}" selected>Choose...</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="condition" class="form-label">Condition</label>
+                    <select id="condition" class="form-select" th:field="*{cardCondition}">
+                        <option th:each="conditionOpt : ${T(ch.supsi.web.cardgames.model.CardCondition).values()}"
+                                th:value="${conditionOpt}"
+                                th:text="${conditionOpt}" selected>Choose...</option>
+                    </select>
+                </div>
 
-            <div class="col-12">
-                <label for="description" class="form-label">Description</label>
-                <textarea id="description" class="form-select" placeholder="insert description" th:field="*{description}"></textarea>
-            </div>
+                <div class="col-md-8">
+                    <label for="image" class="form-label">Image</label>
+                    <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                </div>
 
-            <div class="col-12">
-                <button type="submit" class="btn btn-primary">Sell</button>
-            </div>
-        </form>
+                <div class="col-12">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea id="description" class="form-select" placeholder="insert description" th:field="*{description}"></textarea>
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
     </section>
 
-    <div th:replace="fragments :: aside"></div>
+    <aside class="col-2 color-navbar">
+        <div class="title_aside">
+            <h3>News</h3>
+        </div>
+        <div class="text_aside">
+            <p># PP3 - Add validation register using js</p>
+            <p># PP2 - Add style to HTML pages</p>
+            <p># PP1 - Create HTML pages</p>
+        </div>
+    </aside>
+
 </main>
 
 <div th:replace="fragments :: footer"></div>

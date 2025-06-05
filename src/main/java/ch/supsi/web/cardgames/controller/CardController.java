@@ -38,7 +38,7 @@ public class CardController {
     @GetMapping("/new")
     public String createCard(Model model) {
         model.addAttribute("card", new Card());
-        return "cardSaleForm";
+        return "cardSellForm";
     }
 
     @PostMapping("/new")
