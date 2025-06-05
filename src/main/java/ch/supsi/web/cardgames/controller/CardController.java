@@ -2,6 +2,9 @@ package ch.supsi.web.cardgames.controller;
 
 import ch.supsi.web.cardgames.model.Card;
 import ch.supsi.web.cardgames.service.CardService;
+import ch.supsi.web.cardgames.service.UserService;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.User;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -15,9 +18,11 @@ import java.text.ParseException;
 public class CardController {
 
     private final CardService cardService;
+    private final UserService userService;
 
-    public CardController(CardService cardService) {
+    public CardController(CardService cardService, UserService userService) {
         this.cardService = cardService;
+        this.userService = userService;
     }
 
     @GetMapping("/not-found")
@@ -48,6 +53,13 @@ public class CardController {
         } else {
             card.setImageData(card.getDefaultImage());
         }
+
+
+        User user = (org.springframework.security.core.userdetails.User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        ch.supsi.web.cardgames.model.User loggedUser = this.userService.findUserByUsername(user.getUsername());
+
+        card.setOwnerUser(loggedUser);
+
         this.cardService.saveCard(card);
         return "redirect:/";
     }
@@ -89,12 +101,6 @@ public class CardController {
         }
         this.cardService.deleteCard(cardId);
         return "redirect:/";
-    }
-
-    @GetMapping("/")
-    public String listCards(Model model) {
-        model.addAttribute("cards", this.cardService.getAllCards());
-        return "index";
     }
 
 }

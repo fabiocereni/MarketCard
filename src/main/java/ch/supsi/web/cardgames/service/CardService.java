@@ -1,44 +1,18 @@
 package ch.supsi.web.cardgames.service;
 
 import ch.supsi.web.cardgames.model.Card;
-import ch.supsi.web.cardgames.model.CardCondition;
-import ch.supsi.web.cardgames.model.TypeOfCard;
 import ch.supsi.web.cardgames.repository.CardRepository;
-import jakarta.annotation.PostConstruct;
-import lombok.Getter;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
-import java.time.LocalDate;
 import java.util.List;
 
 @Service
 public class CardService {
 
-    @Getter
-    private final CardRepository cardRepository;
-
-    @Value("${upload.path}")
-    private String uploadPath;
-
-    public CardService(CardRepository cardRepository) {
-        this.cardRepository = cardRepository;
-    }
-
-    @PostConstruct
-    public void init() {
-        if (cardRepository.count() < 5) {
-            try {
-                cardRepository.save(new Card(null, "Red Eyes Black Dragon", "Red Eyes Black Dragon from Yu-Gi-Oh!.", LocalDate.now(), "Fabio", new ClassPathResource("static/image/not-found-retro.jpg").getInputStream().readAllBytes(), CardCondition.MINT, TypeOfCard.YU_GI_OH));
-                cardRepository.save(new Card(null, "Blue-Eyes White Dragon", "Most iconic Yu-Gi-Oh! card", LocalDate.now(), "Kaiba", new ClassPathResource("static/image/not-found-retro.jpg").getInputStream().readAllBytes(), CardCondition.MINT, TypeOfCard.YU_GI_OH));
-                cardRepository.save(new Card(null, "Dark Magician", "Iconic spellcaster from Yu-Gi-Oh! with 2500 ATK and 2100 DEF. Shows the purple-robed magician wielding his staff, known for his powerful dark magic abilities.", LocalDate.now(), "Yugi", new ClassPathResource("static/image/not-found-retro.jpg").getInputStream().readAllBytes(), CardCondition.NEAR_MINT, TypeOfCard.YU_GI_OH));
-            } catch (IOException e) {
-                throw new RuntimeException("Failed to load initial card images", e);
-            }
-        }
-    }
+    @Autowired
+    private CardRepository cardRepository;
 
     public List<Card> getAllCards() {
         return cardRepository.findAll();

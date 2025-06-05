@@ -19,19 +19,19 @@
                 <h2>Sell a card</h2>
                 <div class="col-md-6">
                     <label for="nameCard" class="form-label">Name Card</label>
-                    <input type="text" class="form-control" id="nameCard" th:field="*{name}">
+                    <input type="text" class="form-control" id="nameCard" th:field="*{name}" required>
                 </div>
                 <div class="col-md-6">
                     <label for="author" class="form-label">Author</label>
-                    <input type="text" class="form-control" id="author" th:field="*{author}">
+                    <input type="text" class="form-control" id="author" th:field="*{author}" required>
                 </div>
                 <div class="col-md-6">
                     <label for="date" class="form-label">Date</label>
-                    <input type="date" class="form-control" id="date" th:field="*{date}">
+                    <input type="date" class="form-control" id="date" th:field="*{date}" required>
                 </div>
                 <div class="col-md-6">
                     <label for="typeCard" class="form-label">Type Card</label>
-                    <select id="typeCard" class="form-select"  th:field="*{type}">
+                    <select id="typeCard" class="form-select"  th:field="*{type}" required>
                         <option th:each="typeOpt : ${T(ch.supsi.web.cardgames.model.TypeOfCard).values()}"
                                 th:value="${typeOpt}"
                                 th:text="${typeOpt}" selected>Choose...</option>
@@ -39,7 +39,7 @@
                 </div>
                 <div class="col-md-4">
                     <label for="condition" class="form-label">Condition</label>
-                    <select id="condition" class="form-select" th:field="*{cardCondition}">
+                    <select id="condition" class="form-select" th:field="*{cardCondition}" required>
                         <option th:each="conditionOpt : ${T(ch.supsi.web.cardgames.model.CardCondition).values()}"
                                 th:value="${conditionOpt}"
                                 th:text="${conditionOpt}" selected>Choose...</option>
@@ -48,7 +48,7 @@
 
                 <div class="col-md-8">
                     <label for="image" class="form-label">Image</label>
-                    <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                    <input type="file" class="form-control" id="image" name="image" accept="image/*" required>
                 </div>
 
                 <div class="col-12">

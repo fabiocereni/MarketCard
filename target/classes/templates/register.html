@@ -17,27 +17,27 @@
 </head>
 <body class="container-fluid">
 
-    <div th:replace="fragments :: header"></div>
+    <div th:replace="~{fragments :: header}"></div>
 
     <main class="row main-height d-flex justify-content-center" th:style="'background-image: url(' + @{/image/bg.jpg} + ');'">
         <section class="w-75 main-height d-flex align-items-center justify-content-center">
-            <form action="#" class="w-50 row g-3 bg-transparent-70 p-3 rounded-2 text-white" id="form__register">
+            <form method="post" th:action="@{/register}" th:object="${user}" class="w-50 row g-3 bg-transparent-70 p-3 rounded-2 text-white" id="form__register">
                 <h2>Registration</h2>
                 <div class="col-md-6">
                     <label for="firstName" class="form-label">First Name</label>
-                    <input type="text" class="form-control form__input" id="firstName" name="firstName" placeholder="First Name" required>
+                    <input type="text" class="form-control form__input" id="firstName" name="firstName" placeholder="First Name" th:field="*{firstName}" required>
                 </div>
                 <div class="col-md-6">
                     <label for="lastName" class="form-label">Last Name</label>
-                    <input type="text" class="form-control form__input" id="lastName" name="lastName" placeholder="Last Name" required>
+                    <input type="text" class="form-control form__input" id="lastName" name="lastName" placeholder="Last Name" th:field="*{lastName}" required>
                 </div>
                 <div class="col-md-12">
                     <label for="username" class="form-label">Username</label>
-                    <input type="text" class="form-control form__input" id="username" name="username" placeholder="username" required>
+                    <input type="text" class="form-control form__input" id="username" name="username" placeholder="username" th:field="*{username}" required>
                 </div>
                 <div class="col-md-6">
                     <label for="password" class="form-label">Password</label>
-                    <input type="password" class="form-control form__input" id="password" name="password" placeholder="password" required>
+                    <input type="password" class="form-control form__input" id="password" name="password" placeholder="password" th:field="*{password}" required>
                 </div>
                 <div class="col-md-6">
                     <label for="passwordConfirm" class="form-label">Password Confirm</label>
@@ -45,18 +45,17 @@
                 </div>
 
                 <div>
-                    Do you have an account yet? <a href="#">login</a>
+                    Do you have an account yet? <a th:href="@{/login}">login</a>
                 </div>
 
                 <div class="col-12">
-                    <button type="submit" class="btn btn-primary" id="button__register" style="display:none;">Register</button>
+                    <button type="submit" class="btn btn-primary" id="button__register">Register</button>
                 </div>
-                <script th:src="@{/scripts/validation.js}"></script>
             </form>
         </section>
     </main>
 
-    <div th:replace="fragments :: footer"></div>
+    <div th:replace="~{fragments :: footer}"></div>
 
 </body>
 </html>

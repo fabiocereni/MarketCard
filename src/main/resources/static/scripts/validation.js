@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
         alert("Registration successful!");
         form.reset();
         submitButton.style.display = "none";
-        location.href = "/";
+        location.href = "/register";
     });
 
 
