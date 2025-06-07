@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
   <title>Marketplace card</title>
 
@@ -42,7 +42,7 @@
                     <p class="p-2 w-25 text-center w-50" th:text="${card.cardCondition}" th:style="'background-color:' + ${card.cardCondition.colorHex}">condition</p>
                     <p class="p-2 w-25 text-center w-50" th:text="${card.type}" th:style="'background-color:' + ${card.type.color}">type</p>
                   </div>
-                  <div class="d-flex justify-content-center gap-1">
+                  <div class="d-flex justify-content-center gap-1" sec:authorize="hasRole('ROLE_ADMIN')">
                     <a th:href="@{'/card/'+ ${card.id} + '/edit'}" class="btn btn-primary w-25 bg-success">Edit</a>
                     <a th:href="@{'/card/'+ ${card.id} + '/delete'}" class="btn btn-primary w-25 bg-danger">Delete</a>
                   </div>
