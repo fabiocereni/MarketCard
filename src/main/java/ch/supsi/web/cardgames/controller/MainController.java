@@ -24,7 +24,7 @@ public class MainController {
 
     @GetMapping("/")
     public String index(Model model) {
-        model.addAttribute("cards", this.cardService.getAllCards());
+        model.addAttribute("cards", cardService.getAllCards());
         return "index";
     }
 
