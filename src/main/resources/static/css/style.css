@@ -40,7 +40,10 @@ a {
 }
 
 .banner-height {
-    height: 70vh;
+    aspect-ratio: 16 / 6;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .main-height {
@@ -78,8 +81,51 @@ aside {
     font-size: 18px;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 768px) {
     #form__register {
-        width: 75%;
+        width: 80% !important;
+    }
+
+    #form__login {
+        width: 90% !important;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .custom-width {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .custom-width-card {
+        width: 50% !important;
+        padding-bottom: 30px;
+    }
+
+    .responsive-column {
+        flex-direction: column;
+    }
+
+    .responsive-column-w-100 {
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .custom-width-card {
+        width: 70% !important;
+        padding-bottom: 20px;
+    }
+
+    .responsive-column {
+        flex-direction: column;
+    }
+
+    .responsive-column-w-100 {
+        width: 100% !important;
     }
 }

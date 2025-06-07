@@ -17,13 +17,11 @@
 </head>
 <body class="container-fluid">
 
-<div th:replace="fragments :: header"></div>
+    <div th:replace="fragments :: header"></div>
 
-<main class="row main-height">
-    <section class="col-10 pt-4" th:style="'background-image: url(' + @{/image/bg.jpg} + '); background-size: cover; background-position: center;'">
-
-        <div class="w-100 h-100 grid-setting d-flex justify-content-center align-items-center">
-            <form method="post" class="w-50 bg-transparent-70 row g-3 mt-4 mb-4 p-3 rounded-2 text-white" th:action="@{'/card/'+${card.id}+'/edit'}" th:object="${card}" enctype="multipart/form-data">
+    <main class="row main-height d-flex justify-content-center"  th:style="'background-image: url(' + @{/image/bg.jpg} + '); background-size: cover; background-position: center;'">
+        <section class="main-height col-12 col-xl-10 d-flex align-items-center justify-content-center">
+            <form method="post" class="row g-3 bg-transparent-70 mt-4 mb-4 p-3 rounded-2 text-white custom-form-width" th:action="@{'/card/'+${card.id}+'/edit'}" th:object="${card}" enctype="multipart/form-data">
                 <h2>Edit card</h2>
                 <div class="col-md-6">
                     <label for="nameCard" class="form-label">Name Card</label>
@@ -53,29 +51,24 @@
                                 th:text="${conditionOpt}" selected>Choose...</option>
                     </select>
                 </div>
-
                 <div class="col-md-8">
                     <label for="image" class="form-label">Image</label>
                     <input type="file" class="form-control" id="image" name="image" accept="image/*">
                 </div>
-
                 <div class="col-12">
                     <label for="description" class="form-label">Description</label>
                     <textarea id="description" class="form-select" placeholder="insert description" th:field="*{description}"></textarea>
                 </div>
-
                 <div class="col-12">
                     <button type="submit" class="btn btn-primary">Save</button>
                 </div>
             </form>
-        </div>
-    </section>
+        </section>
 
-    <aside th:replace="~{fragments :: aside}"></aside>
+        <aside th:replace="~{fragments :: aside}"></aside>
+    </main>
 
-</main>
-
-<div th:replace="~{fragments :: footer}"></div>
+    <div th:replace="~{fragments :: footer}"></div>
 
 </body>
 </html>
