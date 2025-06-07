@@ -36,3 +36,11 @@
 .box-shadow-card {
     box-shadow: 4px 4px 10px rgba(255, 255, 255, 0.5), -4px -4px 10px rgba(255, 255, 255, 0.3);
 }
+
+@media (max-width: 768px) {
+    .custom-announcements-card {
+        width: 60% !important;
+        justify-content: center;
+        align-items: center;
+    }
+}

@@ -6,3 +6,19 @@
 .width-form-login {
     width: 500px;
 }
+
+.custom-form-width {
+    width: 60%;
+}
+
+@media (max-width: 768px) {
+    .custom-form-width {
+        width: 75%;
+    }
+}
+
+@media (min-width: 1200px) {
+    .custom-form-width {
+        width: 50%;
+    }
+}
