@@ -1,12 +1,12 @@
 <!-- segments.html -->
 
 <!-- Header fragment -->
-<header class="row fs-5" th:fragment="header" xmlns:sec="http://www.w3.org/1999/xhtml">
+<header class="row font-size-18 position-relative d-flex align-items-center" th:fragment="header" xmlns:sec="http://www.w3.org/1999/xhtml">
   <nav class="navbar navbar-expand-md navbar-light color-navbar">
     <div class="container-fluid">
       <a class="navbar-brand ms-3 fw-bold text-white" th:href="@{/}">cardmarket</a>
 
-      <div class="collapse navbar-collapse justify-content-center" id="navbarContent">
+      <div class="collapse navbar-collapse position-absolute top-50 start-50 translate-middle" id="navbarContent">
         <ul class="navbar-nav gap-1">
           <li class="nav-item">
             <a class="nav-link link-effect px-3 text-white" th:href="@{/}">Home</a>
@@ -17,7 +17,7 @@
         </ul>
       </div>
 
-      <div class="d-flex ms-auto gap-3">
+      <div class="d-flex ms-auto">
         <div sec:authorize="isAuthenticated()">
           <span class="text-light">
                 Logged in as:
@@ -26,7 +26,7 @@
           <a class="btn btn-primary" th:href="@{/logout}">Logout</a>
         </div>
         <div sec:authorize="isAuthenticated()==false">
-          <a class="btn btn-primary" th:href="@{/login}">Login</a>
+          <a class="btn btn-primary me-3" th:href="@{/login}">Login</a>
         </div>
         <div sec:authorize="isAuthenticated()==false">
           <a class="btn btn-primary" th:href="@{/register}">Register</a>
@@ -82,3 +82,19 @@
   </div>
   <!-- Copyright -->
 </footer>
+
+
+<aside class="col-2 color-navbar" th:fragment="aside">
+  <div class="title_aside">
+    <h3>News</h3>
+  </div>
+  <div class="text_aside">
+    <p>#PP7 | Added spring data JPA and mysql db</p>
+    <p>#PP6 | Added bootstrap, thymeleaf fragments and image upload</p>
+    <p>#PP5 | Added thymeleaf template engine</p>
+    <p>#PP4 | Migrated to Spring Boot</p>
+    <p>#PP3 | Added register form with JS validation</p>
+    <p>#PP2 | New version of the platform with CSS</p>
+    <p>#PP1 | First version online!</p>
+  </div>
+</aside>

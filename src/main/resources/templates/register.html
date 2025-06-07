@@ -20,7 +20,7 @@
     <div th:replace="~{fragments :: header}"></div>
 
     <main class="row main-height d-flex justify-content-center" th:style="'background-image: url(' + @{/image/bg.jpg} + ');'">
-        <section class="w-75 main-height d-flex align-items-center justify-content-center">
+        <section class="w-100 main-height d-flex align-items-center justify-content-center">
             <form method="post" th:action="@{/register}" th:object="${user}" class="w-50 row g-3 bg-transparent-70 p-3 rounded-2 text-white" id="form__register">
                 <h2>Registration</h2>
                 <div class="col-md-6">

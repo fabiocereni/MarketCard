@@ -24,7 +24,7 @@
   <section class="col-10 pt-4" th:style="'background-image: url(' + @{/image/bg.jpg} + '); background-size: cover; background-position: center;'">
 
     <div class="w-100 h-100 grid-setting">
-      <h2 class="title_announcements fw-bold">Announcements</h2>
+      <h2 class="title_announcements fw-bold" th:text="${card.name.toUpperCase()}">Announcements</h2>
 
       <div class="d-flex flex-wrap justify-content-center gap-4 m-2 me-5 ms-5 mb-5">
 
@@ -36,7 +36,7 @@
               </div>
               <div class="col-md-8">
                 <div class="card-body">
-                  <h5 class="card-title d-flex align-items-center justify-content-center" th:text="${card.name} + ' (' + ${card.author} + ') ' + ${card.date}">Card title</h5>
+                  <h5 class="card-title d-flex align-items-center justify-content-center" th:text="${card.name} + ' (' + ${card.ownerUser.username} + ') ' + ${card.date}">Card title</h5>
                   <p class="card-text" th:text="${card.description}">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
                   <div class="w-100 d-inline-flex justify-content-center align-content-between gap-lg-5">
                     <p class="p-2 w-25 text-center w-50" th:text="${card.cardCondition}" th:style="'background-color:' + ${card.cardCondition.colorHex}">condition</p>
@@ -56,16 +56,7 @@
 
   </section>
 
-  <aside class="col-2 color-navbar">
-    <div class="title_aside">
-      <h3>News</h3>
-    </div>
-    <div class="text_aside">
-      <p># PP3 - Add validation register using js</p>
-      <p># PP2 - Add style to HTML pages</p>
-      <p># PP1 - Create HTML pages</p>
-    </div>
-  </aside>
+  <aside th:replace="~{fragments :: aside}"></aside>
 
 </main>
 

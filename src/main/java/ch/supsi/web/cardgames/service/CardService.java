@@ -34,7 +34,6 @@ public class CardService {
         oldCard.setName(newCard.getName());
         oldCard.setDescription(newCard.getDescription());
         oldCard.setDate(newCard.getDate());
-        oldCard.setAuthor(newCard.getAuthor());
         oldCard.setCardCondition(newCard.getCardCondition());
         oldCard.setType(newCard.getType());
         oldCard.setImageData(newCard.getImageData());
