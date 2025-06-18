@@ -1,7 +1,9 @@
 package ch.supsi.web.cardgames.controller;
 
 import ch.supsi.web.cardgames.model.Card;
+import ch.supsi.web.cardgames.model.Cart;
 import ch.supsi.web.cardgames.service.CardService;
+import ch.supsi.web.cardgames.service.CartService;
 import ch.supsi.web.cardgames.service.UserService;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.User;
@@ -19,10 +21,12 @@ public class CardController {
 
     private final CardService cardService;
     private final UserService userService;
+    private final CartService cartService; // Aggiungi CartService
 
-    public CardController(CardService cardService, UserService userService) {
+    public CardController(CardService cardService, UserService userService, CartService cartService) {
         this.cardService = cardService;
         this.userService = userService;
+        this.cartService = cartService;
     }
 
     @GetMapping("/not-found")
@@ -36,6 +40,19 @@ public class CardController {
         if (card == null) {
             return "redirect:/card/not-found";
         }
+
+        Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        if (principal instanceof org.springframework.security.core.userdetails.User) {
+            User springUser = (User) principal;
+            ch.supsi.web.cardgames.model.User loggedUser = this.userService.findUserByUsername(springUser.getUsername());
+
+            if (loggedUser != null) {
+                Cart userCart = cartService.getCartByUser(loggedUser);
+                model.addAttribute("cart", userCart);
+            }
+        }
+
         model.addAttribute("card", card);
         return "cardDetails";
     }
@@ -53,7 +70,6 @@ public class CardController {
         } else {
             card.setImageData(card.getDefaultImage());
         }
-
 
         User user = (org.springframework.security.core.userdetails.User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         ch.supsi.web.cardgames.model.User loggedUser = this.userService.findUserByUsername(user.getUsername());

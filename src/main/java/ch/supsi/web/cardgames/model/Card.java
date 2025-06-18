@@ -6,6 +6,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Base64;
 import java.util.Date;
@@ -28,8 +29,6 @@ public class Card {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate date;
 
-    private String author;
-
     @Column(columnDefinition = "LONGBLOB")
     private byte[] imageData;
 
@@ -39,22 +38,29 @@ public class Card {
     @Enumerated(EnumType.STRING)
     private TypeOfCard type;
 
+    @Column(precision = 10, scale = 2)
+    private BigDecimal price;
+
     @ManyToOne
     @JoinColumn(name = "owner_user_id")
     private User ownerUser;
 
+    @ManyToOne
+    @JoinColumn(name = "cart_id")
+    private Cart cart;
+
     public Card() {
     }
 
-    public Card(String name, String description, LocalDate date, String author, byte[] imageData, CardCondition cardCondition, TypeOfCard type, User ownerUser) {
+    public Card(String name, String description, LocalDate date, byte[] imageData, CardCondition cardCondition, TypeOfCard type, User ownerUser, BigDecimal price) {
         this.name = name;
         this.description = description;
         this.date = date;
-        this.author = author;
         this.imageData = imageData == null ? getDefaultImage() : imageData;
         this.cardCondition = cardCondition;
         this.type = type;
         this.ownerUser = ownerUser;
+        this.price = price;
     }
 
     public byte[] getDefaultImage() {

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Marketplace card</title>
+
+  <meta content="text/html; charset=utf-8" http-equiv="Content-Type">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Marketplace card">
+  <meta name="keywords" content="pokemon, card, marketplace">
+  <meta name="author" content="Fabio Cereni">
+
+  <!-- Link for using bootstrap -->
+  <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet">
+
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" th:href="@{/css/styleAnnouncements.css}">
+
+</head>
+<body class="container-fluid">
+
+<div th:replace="~{fragments :: header}"></div>
+
+<main class="row main-height">
+  <section class="col-12 col-xl-10 pt-4" th:style="'background-image: url(' + @{/image/bg.jpg} + '); background-size: cover; background-position: center;'">
+
+    <div class="w-100 grid-setting">
+      <h2 class="title_announcements fw-bold">Shopping Cart</h2>
+
+      <div class="d-flex flex-column mx-auto mb-5 bg-white" style="width: 70%;">
+
+        <div class="card w-100 mx-auto my-1" style="max-width: 95%;" th:each="card : ${cart}">
+          <div class="row g-0">
+            <div class="col-md-3 d-flex align-items-center">
+              <img th:src="@{${card.base64Image}}" th:alt="${card.name}" class="img-fluid rounded-start" style="max-height: 270px; width: auto;">
+            </div>
+            <div class="col-md-9">
+              <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between flex-wrap card-title ps-3 pe-3">
+                  <h5 class="m-0" th:text="${card.name}">Card title</h5>
+                  <h5 class="m-0" th:text="${card.price} + 'CHF'">10.0</h5>
+                </div>
+                <p class="card-text" th:text="${card.description}">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
+                <div class="d-flex flex-wrap justify-content-between pe-3">
+                  <p class="card-text"><small class="text-muted" th:text="'Last update ' + ${card.date}">Last updated 3 mins ago</small></p>
+                  <p class="card-text"><small class="text-muted" th:text="'Owner: ' + ${card.ownerUser.username}">Last updated 3 mins ago</small></p>
+                </div>
+                <div class="responsive-column w-100 d-inline-flex justify-content-center align-content-between gap-lg-5">
+                  <p class="responsive-column-w-100 p-2 w-25 text-center w-50" th:text="${card.cardCondition}" th:style="'background-color:' + ${card.cardCondition.colorHex}">condition</p>
+                  <p class="responsive-column-w-100 p-2 w-25 text-center w-50" th:text="${card.type}" th:style="'background-color:' + ${card.type.color}">type</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="w-100 border-top border-black border-3 mt-2 mb-0 g-0">
+
+        <div class="py-3 text-end pe-4">
+          <h4 class="m-0 text-black" th:text="'Total: ' + ${totalPrice} + 'CHF'">Total</h4>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <aside th:replace="~{fragments :: aside}"></aside>
+
+</main>
+
+<div th:replace="~{fragments :: footer}"></div>
+
+</body>
+</html>

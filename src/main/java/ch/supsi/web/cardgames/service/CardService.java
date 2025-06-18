@@ -36,6 +36,7 @@ public class CardService {
         oldCard.setDate(newCard.getDate());
         oldCard.setCardCondition(newCard.getCardCondition());
         oldCard.setType(newCard.getType());
+        oldCard.setPrice(newCard.getPrice());
         oldCard.setImageData(newCard.getImageData());
         cardRepository.save(oldCard);
     }

@@ -18,7 +18,7 @@
 </head>
 <body class="container-fluid">
 
-<div th:replace="fragments :: header"></div>
+<div th:replace="~{fragments :: header}"></div>
 
 <main class="row main-height">
   <section class="col-12 col-xl-10 pt-4" th:style="'background-image: url(' + @{/image/bg.jpg} + '); background-size: cover; background-position: center;'">
@@ -38,13 +38,19 @@
                 <div class="card-body">
                   <h5 class="card-title d-flex align-items-center justify-content-center" th:text="${card.name} + ' (' + ${card.ownerUser.username} + ') ' + ${card.date}">Card title</h5>
                   <p class="card-text" th:text="${card.description}">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
-                  <div class="responsive-column w-100 d-inline-flex justify-content-center align-content-between gap-lg-5">
+                  <div class="responsxive-column w-100 d-inline-flex justify-content-center align-content-between gap-lg-5">
                     <p class="responsive-column-w-100 p-2 w-25 text-center w-50" th:text="${card.cardCondition}" th:style="'background-color:' + ${card.cardCondition.colorHex}">condition</p>
                     <p class="responsive-column-w-100 p-2 w-25 text-center w-50" th:text="${card.type}" th:style="'background-color:' + ${card.type.color}">type</p>
                   </div>
-                  <div class="mt-sm-2 responsive-column d-flex justify-content-center gap-1" sec:authorize="hasRole('ROLE_ADMIN')">
-                    <a th:href="@{'/card/'+ ${card.id} + '/edit'}" class="btn btn-primary w-25 bg-success responsive-column-w-100">Edit</a>
-                    <a th:href="@{'/card/'+ ${card.id} + '/delete'}" class="btn btn-primary w-25 bg-danger responsive-column-w-100">Delete</a>
+                  <div class="mt-sm-2 responsive-column d-flex justify-content-center gap-1" sec:authorize="isAuthenticated()">
+                    <th:block th:if="${!cart.isInCart(card.id)}">
+                      <a th:href="@{'/cart/add/'+ ${card.id}}" class="btn btn-primary w-25 bg-primary responsive-column-w-100">Add to cart</a>
+                    </th:block>
+                    <th:block th:if="${cart.isInCart(card.id)}">
+                      <a th:href="@{'/cart/remove/'+ ${card.id}}" class="btn btn-primary bg-primary responsive-column-w-100" style="width: 35%">Remove from cart</a>
+                    </th:block>
+                    <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{'/card/'+ ${card.id} + '/edit'}" class="btn btn-primary w-25 bg-success responsive-column-w-100">Edit</a>
+                    <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{'/card/'+ ${card.id} + '/delete'}" class="btn btn-primary w-25 bg-danger responsive-column-w-100">Delete</a>
                   </div>
                 </div>
               </div>
