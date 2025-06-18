@@ -61,6 +61,21 @@ public class CartController {
         return "redirect:/card/" + cardId;
     }
 
+    @GetMapping("/removeCard/{cardId}")
+    public String removeCardFromCartRedirectCart(@PathVariable Long cardId) {
+        Card card = cardService.getCardById(cardId);
+        if (card == null) {
+            return "redirect:/card/not-found";
+        }
+
+        org.springframework.security.core.userdetails.User principal =
+                (org.springframework.security.core.userdetails.User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        User loggedUser = userService.findUserByUsername(principal.getUsername());
+
+        cartService.removeCard(loggedUser, card);
+        return "redirect:/cart";
+    }
+
     @GetMapping("")
     public String showCart(Model model) {
         org.springframework.security.core.userdetails.User principal =
