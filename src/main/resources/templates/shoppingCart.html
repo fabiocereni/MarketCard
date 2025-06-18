@@ -11,6 +11,7 @@
 
   <!-- Link for using bootstrap -->
   <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
 
   <link rel="stylesheet" th:href="@{/css/style.css}">
   <link rel="stylesheet" th:href="@{/css/styleAnnouncements.css}">
@@ -37,7 +38,12 @@
               <div class="card-body">
                 <div class="d-flex align-items-center justify-content-between flex-wrap card-title ps-3 pe-3">
                   <h5 class="m-0" th:text="${card.name}">Card title</h5>
-                  <h5 class="m-0" th:text="${card.price} + 'CHF'">10.0</h5>
+                  <div class="d-flex align-items-center gap-2">
+                    <h5 class="m-0" th:text="${card.price} + 'CHF'">10.0</h5>
+                    <a th:href="@{'/cart/removeCard/' + ${card.id}}" class="text-danger text-decoration-none">
+                      <i class="bi bi-x-lg fs-4"></i> <!-- Cambia fs-4 per ingrandire -->
+                    </a>
+                  </div>
                 </div>
                 <p class="card-text" th:text="${card.description}">This is a wider card with supporting text below as a natural lead-in to additional content. This content is a little bit longer.</p>
                 <div class="d-flex flex-wrap justify-content-between pe-3">
