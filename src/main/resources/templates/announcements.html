@@ -17,6 +17,7 @@
                 <ul class="list-group list-group-flush">
                     <li class="list-group-item" th:utext="'<strong>Author:</strong> ' + ${card.ownerUser.username}">Author</li>
                     <li class="list-group-item" th:utext="'<strong>Date:</strong> ' + ${card.date}">Date</li>
+                    <li class="list-group-item" th:utext="'<strong>Price:</strong> ' + ${card.price} + 'CHF'">Price</li>
                 </ul>
 
                 <div class="list-group-item text-center text-white fw-bold py-3"

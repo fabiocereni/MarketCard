@@ -1,8 +1,10 @@
 package ch.supsi.web.cardgames.service;
 
 import ch.supsi.web.cardgames.exception.BadRequestException;
+import ch.supsi.web.cardgames.model.Cart;
 import ch.supsi.web.cardgames.model.User;
 import ch.supsi.web.cardgames.model.UserRole;
+import ch.supsi.web.cardgames.repository.CartRepository;
 import ch.supsi.web.cardgames.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -17,9 +19,11 @@ public class UserService {
     private PasswordEncoder BCPasswordEncoder;
 
     private final UserRepository userRepository;
+    private final CartRepository cartRepository;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, CartRepository cartRepository) {
         this.userRepository = userRepository;
+        this.cartRepository = cartRepository;
     }
 
     public List<User> getAllUsers() {
@@ -37,6 +41,10 @@ public class UserService {
         // Set the role to USER by default
         if(user.getRole() == null)
             user.setRole(UserRole.USER);
+
+        Cart cart = new Cart();
+        cart.setOwner(user);
+        cartRepository.save(cart);
 
         String encodedPw = BCPasswordEncoder.encode(user.getPassword());
         user.setPassword(encodedPw);

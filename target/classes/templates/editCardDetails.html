@@ -17,7 +17,7 @@
 </head>
 <body class="container-fluid">
 
-    <div th:replace="fragments :: header"></div>
+    <div th:replace="~{fragments :: header}"></div>
 
     <main class="row main-height d-flex justify-content-center"  th:style="'background-image: url(' + @{/image/bg.jpg} + '); background-size: cover; background-position: center;'">
         <section class="main-height col-12 col-xl-10 d-flex align-items-center justify-content-center">
@@ -26,10 +26,6 @@
                 <div class="col-md-6">
                     <label for="nameCard" class="form-label">Name Card</label>
                     <input type="text" class="form-control" id="nameCard" th:field="*{name}">
-                </div>
-                <div class="col-md-6">
-                    <label for="author" class="form-label">Author</label>
-                    <input type="text" class="form-control" id="author" th:field="*{author}">
                 </div>
                 <div class="col-md-6">
                     <label for="date" class="form-label">Date</label>
@@ -51,9 +47,13 @@
                                 th:text="${conditionOpt}" selected>Choose...</option>
                     </select>
                 </div>
-                <div class="col-md-8">
+                <div class="col-md-6">
                     <label for="image" class="form-label">Image</label>
                     <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                </div>
+                <div class="col-md-6">
+                    <label for="price" class="form-label">Price</label>
+                    <input type="text" class="form-control" id="price" th:field="*{price}" required>
                 </div>
                 <div class="col-12">
                     <label for="description" class="form-label">Description</label>
