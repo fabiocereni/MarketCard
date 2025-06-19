@@ -1,0 +1,131 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+.color-navbar {
+    background: #2e323c;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+.link-effect {
+    position: relative;
+}
+
+.link-effect::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 0;
+    background-color: white;
+    transition: all 0.3s;
+}
+
+.link-effect:hover::after {
+    width: 100%;
+}
+
+.banner-height {
+    aspect-ratio: 16 / 6;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.main-height {
+    min-height: 80vh;
+}
+
+aside {
+    width: 100%;
+    color: white;
+    display: grid;
+    grid-template-rows: 75px 1fr;
+}
+
+.title_aside {
+    grid-row: 1 / 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 30px;
+    padding-right: 30px;
+    border-bottom: 1px solid black;
+}
+
+.text_aside {
+    grid-row: 2 / 3;
+    width: 100%;
+    height: 100%;
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.font-size-18 {
+    font-size: 18px;
+}
+
+@media (max-width: 768px) {
+    #form__register {
+        width: 80% !important;
+    }
+
+    #form__login {
+        width: 90% !important;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .custom-width {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .custom-width-card {
+        width: 50% !important;
+        padding-bottom: 30px;
+    }
+
+    .responsive-column {
+        flex-direction: column;
+    }
+
+    .responsive-column-w-100 {
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .custom-width-card {
+        width: 70% !important;
+        padding-bottom: 20px;
+    }
+
+    .responsive-column {
+        flex-direction: column;
+    }
+
+    .responsive-column-w-100 {
+        width: 100% !important;
+    }
+}

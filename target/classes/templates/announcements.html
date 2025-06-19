@@ -1,0 +1,31 @@
+<div class="w-100 h-100 custom-announcements-card grid-setting" th:fragment="announcements">
+    <h2 class="title_announcements fw-bold">Announcements</h2>
+
+    <div class="d-flex flex-wrap justify-content-center gap-5 m-2 me-5 ms-5 mb-5">
+
+        <div class="card zoom-img bg-transparent-card d-flex flex-column box-shadow-card" style="width: 275px;" th:each="card : ${cards}">
+
+            <div class="card-title d-flex align-items-center justify-content-center">
+                <h5 class="m-0"><strong th:text="${card.name}">Card title</strong></h5>
+            </div>
+
+            <a th:href="@{'/card/' + ${card.id}}" class="d-flex align-items-center justify-content-center mb-2">
+                <img th:src="@{${card.base64Image}}" th:alt="${card.name}" class="card-size img-fluid">
+            </a>
+
+            <div class="d-flex flex-column flex-grow-1 justify-content-between">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item" th:utext="'<strong>Author:</strong> ' + ${card.ownerUser.username}">Author</li>
+                    <li class="list-group-item" th:utext="'<strong>Date:</strong> ' + ${card.date}">Date</li>
+                    <li class="list-group-item" th:utext="'<strong>Price:</strong> ' + ${card.price} + 'CHF'">Price</li>
+                </ul>
+
+                <div class="list-group-item text-center text-white fw-bold py-3"
+                     th:text="${card.type}"
+                     th:style="'background-color:' + ${card.type.color}">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
