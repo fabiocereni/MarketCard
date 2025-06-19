@@ -5,9 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="69c842e8-ba17-4fd6-ab79-c8784836e477" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/db/cards.lock.db" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/db/cards.mv.db" beforeDir="false" afterPath="$PROJECT_DIR$/db/cards.mv.db" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -100,7 +99,7 @@
       <option name="presentableId" value="Default" />
       <updated>1750332768422</updated>
       <workItem from="1750332769628" duration="256000" />
-      <workItem from="1750333036096" duration="3149000" />
+      <workItem from="1750333036096" duration="3323000" />
     </task>
     <servers />
   </component>
