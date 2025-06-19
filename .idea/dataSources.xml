@@ -27,7 +27,7 @@
       </jdbc-additional-properties>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
-    <data-source source="LOCAL" name="cards" uuid="cab4129e-a659-4811-b0e5-fd8c666e0aef">
+    <data-source source="LOCAL" name="cards" uuid="91bca778-346a-40f5-859d-14c6ba886ccc">
       <driver-ref>h2.unified</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.h2.Driver</jdbc-driver>
