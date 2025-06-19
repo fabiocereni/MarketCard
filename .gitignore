@@ -3,6 +3,9 @@ db/*.db
 db/*.lock.db
 db/*.trace.db
 db/*.lck
+cards.lock.db
+cards.mv.db
+cards.trace.db
 
 # IDE files
 .idea/dataSources.xml
