@@ -1,0 +1,105 @@
+<!-- segments.html -->
+
+<!-- Header fragment -->
+<header class="row font-size-18 position-relative d-flex align-items-center" th:fragment="header" xmlns:sec="http://www.w3.org/1999/xhtml">
+  <nav class="p-3 navbar navbar-expand-md navbar-light color-navbar">
+    <div class="container-fluid">
+      <a class="navbar-brand ms-3 fw-bold text-white" th:href="@{/}">cardmarket</a>
+
+      <div class="collapse navbar-collapse position-absolute top-50 start-50 translate-middle" id="navbarContent">
+        <ul class="navbar-nav gap-1">
+          <li class="nav-item">
+            <a class="nav-link link-effect px-3 text-white" th:href="@{/}">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link link-effect px-3 text-white" th:href="@{/card/new}">Sell Card</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="d-flex ms-auto">
+        <div sec:authorize="isAuthenticated()" class="d-flex align-items-center">
+          <span class="text-light">
+                <span class="py-1" sec:authentication="name"></span>
+            </span>
+          <a class="btn btn-primary ms-3" th:href="@{/logout}">Logout</a>
+          <a class="btn btn-primary ms-3" th:href="@{/cart}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cart2" viewBox="0 0 16 16">
+              <path d="M0 2.5A.5.5 0 0 1 .5 2H2a.5.5 0 0 1 .485.379L2.89 4H14.5a.5.5 0 0 1 .485.621l-1.5 6A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.485-.379L1.61 3H.5a.5.5 0 0 1-.5-.5M3.14 5l1.25 5h8.22l1.25-5zM5 13a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0m9-1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m-2 1a2 2 0 1 1 4 0 2 2 0 0 1-4 0"></path>
+            </svg>
+            cart
+          </a>
+        </div>
+        <div sec:authorize="isAuthenticated()==false">
+          <a class="btn btn-primary" th:href="@{/login}">Login</a>
+        </div>
+        <div sec:authorize="isAuthenticated()==false">
+          <a class="btn btn-primary ms-3" th:href="@{/register}">Register</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+
+<footer class="row bg-dark text-center text-white pt-3" th:fragment="footer">
+  <!-- Grid container -->
+  <div class="container p-4 pb-0">
+    <!-- Section: Form -->
+    <section class="">
+      <form action="">
+        <!--Grid row-->
+        <div class="row d-flex justify-content-center">
+          <!--Grid column-->
+          <div class="col-auto">
+            <p class="pt-2">
+              <strong>Sign up for our newsletter</strong>
+            </p>
+          </div>
+          <!--Grid column-->
+
+          <!--Grid column-->
+          <div class="col-md-5 col-12">
+            <!-- Email input -->
+            <div class="form-outline form-white mb-4">
+              <input type="email" id="form5Example2" class="form-control" placeholder="Enter email address" />
+            </div>
+          </div>
+          <!--Grid column-->
+
+          <!--Grid column-->
+          <div class="col-auto">
+            <!-- Submit button -->
+            <button type="submit" class="btn btn-outline-light mb-4">Subscribe</button>
+          </div>
+          <!--Grid column-->
+        </div>
+        <!--Grid row-->
+      </form>
+    </section>
+    <!-- Section: Form -->
+  </div>
+  <!-- Grid container -->
+  <!-- Copyright -->
+  <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+    Card online shop - Copyleft CC-by 2025 by Fabio Cereni
+  </div>
+  <!-- Copyright -->
+</footer>
+
+
+<aside class="col-12 col-xl-2 color-navbar" th:fragment="aside">
+  <div class="title_aside">
+    <h3>News</h3>
+  </div>
+  <div class="text_aside">
+    <p>#PP7 | Added spring data JPA and mysql db</p>
+    <p>#PP6 | Added bootstrap, thymeleaf fragments and image upload</p>
+    <p>#PP5 | Added thymeleaf template engine</p>
+    <p>#PP4 | Migrated to Spring Boot</p>
+    <p>#PP3 | Added register form with JS validation</p>
+    <p>#PP2 | New version of the platform with CSS</p>
+    <p>#PP1 | First version online!</p>
+  </div>
+</aside>
