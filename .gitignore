@@ -1,3 +1,4 @@
 db/cards.lock.db
 *.lock.dbdb/cards.lock.db
 *.lock.db
+.idea
