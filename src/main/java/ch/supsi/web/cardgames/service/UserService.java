@@ -38,17 +38,22 @@ public class UserService {
 
         checkUserValidity(user);
 
-        // Set the role to USER by default
-        if(user.getRole() == null)
+        if (user.getRole() == null)
             user.setRole(UserRole.USER);
-
-        Cart cart = new Cart();
-        cart.setOwner(user);
-        cartRepository.save(cart);
 
         String encodedPw = BCPasswordEncoder.encode(user.getPassword());
         user.setPassword(encodedPw);
-        return userRepository.save(user);
+
+        // salvo lo user
+        User savedUser = userRepository.save(user);
+
+        // creo cart e lo collego allo user
+        Cart cart = new Cart();
+        cart.setOwner(savedUser);
+        savedUser.setCart(cart);
+
+        // Salvo di nuovo lo User (grazie a Cascade.ALL sul cart, verrà salvato anche il Cart)
+        return userRepository.save(savedUser);
     }
 
     private void checkUserValidity(User user) throws BadRequestException {
@@ -68,12 +73,10 @@ public class UserService {
             throw new BadRequestException("Username cannot be empty");
         }
 
-        // should also check password rules
         if (user.getPassword() == null || user.getPassword().isEmpty()) {
             throw new BadRequestException("Password cannot be empty");
         }
 
-        // check if the username already exists
         if (this.findUserByUsername(user.getUsername()) != null) {
             throw new BadRequestException("Username already exists");
         }

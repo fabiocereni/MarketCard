@@ -43,7 +43,7 @@ public class DBInitializerService {
     private List<User> initUsers() throws BadRequestException {
         long count = userService.getAllUsers().size();
         List<User> users = new ArrayList<>();
-        if(count < 3) {
+        if(count < 7) {
             users.add(userService.createUser(new User("admin", "admin", "admin", UserRole.ADMIN, "admin")));
             users.add(userService.createUser(new User("test1", "test1", "test1", UserRole.USER, "test1")));
             users.add(userService.createUser(new User("test2", "test2", "test2", UserRole.USER, "test2")));
@@ -55,7 +55,7 @@ public class DBInitializerService {
 
     private void initCards(List<User> users) {
         long count = cardRepository.count();
-        if(count == 0) {
+        if(count < 10) {
             try {
                 cardRepository.save(new Card("Red Eyes Black Dragon", "Red Eyes Black Dragon from Yu-Gi-Oh!.", LocalDate.now(), new ClassPathResource("static/image/not-found-retro.jpg").getInputStream().readAllBytes(), CardCondition.MINT, TypeOfCard.YU_GI_OH, users.get(0), BigDecimal.valueOf(10.0)));
                 cardRepository.save(new Card("Blue-Eyes White Dragon", "Most iconic Yu-Gi-Oh! card", LocalDate.now(), new ClassPathResource("static/image/not-found-retro.jpg").getInputStream().readAllBytes(), CardCondition.MINT, TypeOfCard.YU_GI_OH, users.get(1), BigDecimal.valueOf(7.5)));
