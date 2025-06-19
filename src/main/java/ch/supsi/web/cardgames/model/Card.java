@@ -41,7 +41,7 @@ public class Card {
     @Column(precision = 10, scale = 2)
     private BigDecimal price;
 
-    @ManyToOne
+    @ManyToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "owner_user_id")
     private User ownerUser;
 
