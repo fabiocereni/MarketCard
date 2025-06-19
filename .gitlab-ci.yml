@@ -23,3 +23,4 @@ build:
     - docker push $CI_REGISTRY_IMAGE
   only:
     - main
+    - fix/main-reset
