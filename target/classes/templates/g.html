@@ -1,0 +1,52 @@
+
+<main>
+
+  <div class="index-header-row">
+    <div class="index-header-spacer"></div>
+    <h3 class="index-title">Card Announcements</h3>
+
+    <form id="searchForm" class="d-flex mx-auto" style="width: 30%;">
+      <input class="form-control me-2" type="search" id="searchInput" placeholder="Search..." aria-label="Search" autocomplete="off">
+      <button class="btn btn-outline-light" type="submit">
+        <i class="bi bi-search"></i>
+      </button>
+    </form>
+
+  </div>
+
+  <div class="card-grid">
+    <div th:each="card : ${cards}" class="card-cell">
+      <a th:href="@{/card/{id}(id=${card.id})}" class="card-link">
+
+        <div class="card-info">
+
+          <div class="card-image">
+            <img th:src="${card.base64Image}" alt="Card Image" />
+          </div>
+          <h4 class="name" th:text="${card.name}">Card Name</h4>
+          <p class="description" th:text="|${#strings.abbreviate(card.description, 60)}|">Short description...</p>
+          <p class="condition" th:text="${card.getCardCondition()}">Condition</p>
+          <p class="type" th:text="${card.getCardType()}">Type</p>
+          <p class="user" th:text="${card.getUser().getUsername()}">Author</p>
+          <p class="date" th:text="${#dates.format(card.date, 'dd/MM/yyyy')}">Date</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</main>
+<script>
+  document.getElementById('searchForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+  });
+  document.getElementById('searchInput').addEventListener('input', function() {
+    const filter = this.value.toLowerCase();
+    document.querySelectorAll('.card-cell').forEach(cell => {
+      const text = cell.textContent.toLowerCase();
+      cell.style.display = text.includes(filter) ? '' : 'none';
+    });
+  });
+</script>
+
+<th:block th:replace="~{fragments :: footer}" />
+</body>
+</html>
